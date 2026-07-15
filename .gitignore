@@ -1,0 +1,69 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Test and analysis cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Build files
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# IDE and editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Logs
+*.log
+logs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated literature data
+data/literature_mining/openalex_records*.json
+data/literature_mining/openalex_records*.jsonl
+data/literature_mining/raw/
+data/literature_mining/processed/
+
+# Generated RAG data
+data/chunks*.json
+data/chunks*.jsonl
+data/embeddings/
+data/vector_store/
+data/vector_database/
+data/indexes/
+
+# Downloaded papers and full text
+data/pdfs/
+data/fulltext/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
