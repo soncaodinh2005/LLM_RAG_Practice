@@ -1,6 +1,4 @@
-import re
-from typing import Any
-
+from pathlib import Path
 
 def normalize_doi(doi: str | None) -> str | None:
     if not doi:
@@ -37,3 +35,16 @@ def reconstruct_abstract(
     indexed_words.sort(key=lambda item: item[0])
 
     return " ".join(word for _, word in indexed_words)
+
+def _get_available_output_path(path: Path) -> Path:
+    """
+    Generate a unique output path by appending a counter if the file exists.
+    """
+    counter = 1
+    output_path = path
+
+    while output_path.exists():
+        output_path = path.with_name(f"{path.stem}_{counter}{path.suffix}")
+        counter += 1
+
+    return output_path

@@ -1,0 +1,13 @@
+requests>=2.31.0
+python-dotenv>=1.0.0
+tqdm>=4.66.0
+
+# PDF parsing
+PyMuPDF>=1.26.0
+
+# HTML/XML parsing
+beautifulsoup4>=4.13.0
+lxml>=5.3.0
+
+# Browser-impersonated HTTP requests for publisher downloads
+curl-cffi>=0.13.0
