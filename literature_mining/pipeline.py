@@ -33,11 +33,10 @@ from literature_mining.config import (
 )
 from literature_mining.corpus_builder import (
     build_corpus,
-    load_raw_records,
 )
 from literature_mining.parsers import parse_fulltext
 from literature_mining.publisher_tdm import PublisherTDMDownloader
-from literature_mining.utils import _get_available_output_path
+from literature_mining.utils import (_get_available_output_path, load_raw_records)
 
 
 def save_full_records(
@@ -86,8 +85,7 @@ def build_fulltext_corpus(
     for index, record in enumerate(records, start=1):
         print(
             f"[{index}/{total_records}] "
-            f"Processing DOI: {record.doi} "
-            f"| category={record.category}"
+            f"DOI={record.doi} | category={record.category}"
         )
 
         result: Dict[str, Any] = {
@@ -99,7 +97,6 @@ def build_fulltext_corpus(
             "error": None,
         }
 
-        # Không tải các bài đã bị phân loại là noise_field hoặc other.
         if record.category not in DOWNLOAD_CATEGORIES:
             result["download_status"] = "skipped"
             result["error"] = (
@@ -109,6 +106,7 @@ def build_fulltext_corpus(
 
             full_records.append(result)
             save_full_records(full_records, final_output_path)
+            print(f"  -> SKIPPED | {result['error']}")
             continue
 
         # -----------------------------
@@ -126,6 +124,7 @@ def build_fulltext_corpus(
 
             full_records.append(result)
             save_full_records(full_records, final_output_path)
+            print(f"  -> DOWNLOAD FAILED | {result['error']}")
             continue
 
         if not fulltext_path:
@@ -134,6 +133,7 @@ def build_fulltext_corpus(
 
             full_records.append(result)
             save_full_records(full_records, final_output_path)
+            print(f"  -> DOWNLOAD FAILED | {result['error']}")
             continue
 
         result["download_status"] = "downloaded"
@@ -153,6 +153,7 @@ def build_fulltext_corpus(
 
             full_records.append(result)
             save_full_records(full_records, final_output_path)
+            print(f"  -> PARSE FAILED | {result['error']}")
             continue
 
         result["download_status"] = "parsed"
@@ -161,8 +162,22 @@ def build_fulltext_corpus(
 
         full_records.append(result)
 
-        # Checkpoint sau mỗi bài để không mất toàn bộ dữ liệu nếu bị ngắt.
         save_full_records(full_records, final_output_path)
+        print(
+            f"  -> PARSED | format={result['fulltext_format']} "
+            f"| path={result['fulltext_path']}"
+        )
+
+    status_counts: Dict[str, int] = {}
+    for item in full_records:
+        status = str(item.get("download_status") or "unknown")
+        status_counts[status] = status_counts.get(status, 0) + 1
+
+    print("\nLiterature processing summary")
+    print(f"  Total records   : {len(full_records)}")
+    for status in ("parsed", "download_failed", "parse_failed", "skipped"):
+        print(f"  {status:<15}: {status_counts.get(status, 0)}")
+    print(f"  Output file     : {final_output_path}")
 
     return final_output_path
 
@@ -172,34 +187,36 @@ def main() -> None:
     Run discovery, classification, full-text download, and parsing.
     """
 
-    # Step 1: Discover DOI records from OpenAlex.
+    print("[1/3] OpenAlex discovery")
     records = discover_dois_openalex_from_whitelist(
         Path(WHITELIST_JOURNALS_PATH)
     )
 
-    # Step 2: Save raw OpenAlex metadata.
     raw_path = save_openalex_records(
         records,
         Path(PAPERS_PATH),
     )
+    print(f"  Records : {len(records)}")
+    print(f"  Output  : {raw_path}")
 
-    # Step 3: Classify records using title and abstract.
+    print("\n[2/3] Classification")
     classified_path = build_corpus(
         raw_path,
         Path(CLASSIFIED_PAPERS_PATH),
     )
 
-    # Step 4: Read classified JSON, download full text, and parse it.
+    print(f"  Output  : {classified_path}")
+
+    print("\n[3/3] Download and parse")
     full_records_path = build_fulltext_corpus(
         classified_path,
         Path(FULL_RECORDS_PATH),
     )
 
-    print()
-    print(f"Discovered {len(records)} unique DOI records.")
-    print(f"Saved raw OpenAlex records to: {raw_path}")
-    print(f"Saved classified records to: {classified_path}")
-    print(f"Saved parsed full-text records to: {full_records_path}")
+    print("\nLiterature pipeline complete")
+    print(f"  Raw records        : {raw_path}")
+    print(f"  Classified records : {classified_path}")
+    print(f"  Full-text records  : {full_records_path}")
 
 
 if __name__ == "__main__":
