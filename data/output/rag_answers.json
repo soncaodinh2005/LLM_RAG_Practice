@@ -1,0 +1,1381 @@
+[
+    {
+        "query": "What is excited-state intramolecular proton transfer, and what are the main steps in the ESIPT photocycle?",
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "answer": "Excited-state intramolecular proton transfer (ESIPT) is a fundamental photophysical process in which a proton is transferred, on a sub-picosecond timeframe, from a proton donor to a proton acceptor within the same molecular entity [4]. It is a phototautomerization process in which hydrogen protons transfer to an electronegative atom via intramolecular hydrogen bond interactions [3]. The fundamental requirement is the presence of both acidic and basic moieties in close proximity within a molecule, typically involving intramolecular hydrogen bonding between a proton donor (OH/NH) and a proton acceptor (C=O/heterocyclic N) [2].\n\nThe ESIPT photocycle involves a four-level process: (i) excitation from the ground state of the enol form to the first excited state (enol to enol*), (ii) proton transfer from donor to acceptor, converting enol* to keto*, (iii) emission of fluorescence as keto* returns to the keto form, and (iv) return of the thermodynamically unstable keto form to the more stable enol form [2]. This cycle is also described as E to E* to K* to K to E [6]. The process is typically ultrafast, occurring on a femtosecond to picosecond time scale [8].",
+        "sources": [
+            {
+                "source_number": 1,
+                "chunk_id": "10.1002/chem.201604315_chunk_2",
+                "title": "Excited‐State Intramolecular Proton‐Transfer Properties of Three Tris(<i>N</i>‐Salicylideneaniline)‐Based Chromophores with Extended Conjugation",
+                "section": "FullText",
+                "doi": "10.1002/chem.201604315",
+                "rrf_score": 0.012987012987012988,
+                "dense_score": 0.7544770240783691,
+                "bm25_score": 5.081254424136108,
+                "rerank_score": 0.9967411160469055
+            },
+            {
+                "source_number": 2,
+                "chunk_id": "10.1002/chem.202203399_chunk_2",
+                "title": "Experimental and Theoretical Exploration of ESIPT in a Systematically Constructed Series of Benzimidazole Based Schiff Base Probes: Application as Chemosensors",
+                "section": "FullText",
+                "doi": "10.1002/chem.202203399",
+                "rrf_score": 0.015625,
+                "dense_score": 0.7752484083175659,
+                "bm25_score": 6.141349208351836,
+                "rerank_score": 0.9948829412460327
+            },
+            {
+                "source_number": 3,
+                "chunk_id": "10.1002/asia.202300314_chunk_4",
+                "title": "Molecular Principles of the Excited‐State Intramolecular Thiol Proton Transfers in 3‐thiolflavone Derivatives",
+                "section": "FullText",
+                "doi": "10.1002/asia.202300314",
+                "rrf_score": 0.012048192771084338,
+                "dense_score": 0.7488587498664856,
+                "bm25_score": 5.8851729083523345,
+                "rerank_score": 0.9932736158370972
+            },
+            {
+                "source_number": 4,
+                "chunk_id": "10.1002/chem.201700299_chunk_4",
+                "title": "On the Fine‐Tuning of the Excited‐State Intramolecular Proton Transfer (ESIPT) Process in 2‐(2′‐Hydroxybenzofuran)benzazole (HBBX) Dyes",
+                "section": "FullText",
+                "doi": "10.1002/chem.201700299",
+                "rrf_score": 0.015384615384615385,
+                "dense_score": 0.7735132575035095,
+                "bm25_score": 6.261944591182047,
+                "rerank_score": 0.9927656650543213
+            },
+            {
+                "source_number": 5,
+                "chunk_id": "10.1002/adpr.202100141_chunk_2",
+                "title": "Solid‐State Fluorophores with Combined Excited‐State Intramolecular Proton Transfer‐Aggregation‐Induced Emission as Efficient Emitters for Electroluminescent Devices",
+                "section": "FullText",
+                "doi": "10.1002/adpr.202100141",
+                "rrf_score": 0.026333789329685362,
+                "dense_score": 0.7692664861679077,
+                "bm25_score": 10.41210414001457,
+                "rerank_score": 0.9926673769950867
+            },
+            {
+                "source_number": 6,
+                "chunk_id": "10.1002/jcc.24216_chunk_3",
+                "title": "A <scp>CASSCF/CASPT</scp>2 insight into excited‐state intramolecular proton transfer of four imidazole derivatives",
+                "section": "FullText",
+                "doi": "10.1002/jcc.24216",
+                "rrf_score": 0.027650648360030512,
+                "dense_score": 0.7645475268363953,
+                "bm25_score": 10.915623123359428,
+                "rerank_score": 0.992506206035614
+            },
+            {
+                "source_number": 7,
+                "chunk_id": "10.1002/poc.4002_chunk_4",
+                "title": "A TD‐DFT investigation of the photo‐induced excited state intramolecular proton transfer dynamics for the novel 5,5′‐(9,9‐dihexyl‐9H‐fluorene‐2,7‐diyl)bis(2‐benzo[d]thiazol‐2‐yl)phenol) system",
+                "section": "FullText",
+                "doi": "10.1002/poc.4002",
+                "rrf_score": 0.013333333333333334,
+                "dense_score": 0.0,
+                "bm25_score": 10.972327667438268,
+                "rerank_score": 0.9920171499252319
+            },
+            {
+                "source_number": 8,
+                "chunk_id": "10.1002/poc.4002_chunk_5",
+                "title": "A TD‐DFT investigation of the photo‐induced excited state intramolecular proton transfer dynamics for the novel 5,5′‐(9,9‐dihexyl‐9H‐fluorene‐2,7‐diyl)bis(2‐benzo[d]thiazol‐2‐yl)phenol) system",
+                "section": "FullText",
+                "doi": "10.1002/poc.4002",
+                "rrf_score": 0.013333333333333334,
+                "dense_score": 0.7554774284362793,
+                "bm25_score": 5.001886710003167,
+                "rerank_score": 0.9919176697731018
+            }
+        ],
+        "usage": {
+            "completion_tokens": 263,
+            "prompt_tokens": 3240,
+            "total_tokens": 3503,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 3240
+        },
+        "elapsed_seconds": 36.544,
+        "created_at_utc": "2026-08-02T10:39:29.273676+00:00",
+        "output_file": "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json"
+    },
+    {
+        "query": "What emission wavelengths were experimentally reported for the enol and keto forms of the compounds discussed in the indexed literature?",
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "answer": "The experimentally reported emission wavelengths for enol and keto forms vary by compound and solvent.\n\nFor HDAPD-1, two shorter-wavelength emissions spanning 408 to 414 nm and 434 to 488 nm were ascribed to enol emission, and one longer-wavelength emission peaking around 579 to 584 nm was attributed to keto emission; in the HDAPD-1 film, only one emission peaking at 570 nm was observed [1]. For HDAPD-2, three emission peaks at 423 to 445 nm, 446 to 480 nm, and 513 to 524 nm were observed; in n-hexane, the enol emission had two peaks at 423 and 446 nm, with keto emission at 519 nm, and in toluene the enol emissions redshifted to 444 and 465 nm with keto emission peaking at 513 nm [1].\n\nFor PyOHTr-2 in acetonitrile, dual emission from enol E* at 419 nm and keto K* at 483 nm was reported [3]. In less polar CH2Cl2, PyOHTr-2 produced weak dual emission with a low intensity band at 405 nm and a higher intensity band at 513 nm compatible with keto emission [3].\n\nFor HBO in DMSO, the majority of the solvated enol emitted at 370 nm, a small fraction underwent ESIPT to give keto emission at about 475 nm, and the HBO anion emitted at 450 nm [5].\n\nFor HBTA, emission peaks were at 351 nm for the enol form and 495 nm for the keto form; for HBIA, emission peaks were at 331 nm for the enol form and 458 nm for the keto form [6].\n\nFor P1 and P2 in thin film, two distinct peaks were observed showing emission for enol and keto forms, with P1 emitting at 650 and 530 nm and P2 at 625 and 600 nm; P3 showed a single emission peak at 575 nm [7].\n\nFor HBO 14 in neutral CH2Cl2, emission was observed at 509 and 583 nm, with the former tentatively attributed to K* and the latter to D2* [8].",
+        "sources": [
+            {
+                "source_number": 1,
+                "chunk_id": "10.1002/adom.202401684_chunk_10",
+                "title": "Precise Regulation of Excited‐State Intramolecular Proton‐Transfer Materials for High‐Efficiency Monochromatic and White‐emitting OLEDs",
+                "section": "FullText",
+                "doi": "10.1002/adom.202401684",
+                "rrf_score": 0.015384615384615385,
+                "dense_score": 0.643970787525177,
+                "bm25_score": 11.494079234009943,
+                "rerank_score": 0.9548709392547607
+            },
+            {
+                "source_number": 2,
+                "chunk_id": "10.1002/asia.202401432_chunk_4",
+                "title": "Exploration of ESIPT in 4,6‐ <i>O</i> ‐Ethylidene‐ <i>N</i> ‐(2‐hydroxybenzylidene)‐β‐D‐glucopyranosylamine and Its Application in Selective Turn‐on Response Toward Lu(III) ion",
+                "section": "FullText",
+                "doi": "10.1002/asia.202401432",
+                "rrf_score": 0.015873015873015872,
+                "dense_score": 0.0,
+                "bm25_score": 18.593515837209367,
+                "rerank_score": 0.9532212018966675
+            },
+            {
+                "source_number": 3,
+                "chunk_id": "10.1002/adom.202300336_chunk_15",
+                "title": "3‐Hydroxypyridinyl‐Substituted‐1,2,4‐Triazoles as New ESIPT Based Fluorescent Dyes: Synthesis and Structure–Fluorescence Properties Correlations",
+                "section": "FullText",
+                "doi": "10.1002/adom.202300336",
+                "rrf_score": 0.026709401709401708,
+                "dense_score": 0.614449143409729,
+                "bm25_score": 15.93936344731088,
+                "rerank_score": 0.9496533274650574
+            },
+            {
+                "source_number": 4,
+                "chunk_id": "10.1002/jcc.24216_chunk_14",
+                "title": "A <scp>CASSCF/CASPT</scp>2 insight into excited‐state intramolecular proton transfer of four imidazole derivatives",
+                "section": "FullText",
+                "doi": "10.1002/jcc.24216",
+                "rrf_score": 0.013888888888888888,
+                "dense_score": 0.6200522184371948,
+                "bm25_score": 10.071600806032395,
+                "rerank_score": 0.9483053684234619
+            },
+            {
+                "source_number": 5,
+                "chunk_id": "10.1111/php.12393_chunk_26",
+                "title": "Absorption and Emission Sensitivity of 2‐(2′‐Hydroxyphenyl)benzoxazole to Solvents and Impurities",
+                "section": "FullText",
+                "doi": "10.1111/php.12393",
+                "rrf_score": 0.02631578947368421,
+                "dense_score": 0.6168535947799683,
+                "bm25_score": 14.418259041070957,
+                "rerank_score": 0.9415208697319031
+            },
+            {
+                "source_number": 6,
+                "chunk_id": "10.1002/chem.202501038_chunk_13",
+                "title": "Polyimides with Excited‐State Intramolecular Proton Transfer and Room‐Temperature Phosphorescence Properties by End‐capping",
+                "section": "FullText",
+                "doi": "10.1002/chem.202501038",
+                "rrf_score": 0.01639344262295082,
+                "dense_score": 0.0,
+                "bm25_score": 20.024957019848102,
+                "rerank_score": 0.9375452399253845
+            },
+            {
+                "source_number": 7,
+                "chunk_id": "10.1002/asia.202401217_chunk_16",
+                "title": "Electronic Substitution Effect on ESIPT‐Driven pH and Amine Sensing: Exploring Mechanism",
+                "section": "FullText",
+                "doi": "10.1002/asia.202401217",
+                "rrf_score": 0.016129032258064516,
+                "dense_score": 0.0,
+                "bm25_score": 18.74451025841996,
+                "rerank_score": 0.9366165995597839
+            },
+            {
+                "source_number": 8,
+                "chunk_id": "10.1002/chem.202402448_chunk_29",
+                "title": "Stimuli‐Induced Fluorescence Switching in Azine‐Containing Fluorophores Displaying Resonance‐Stabilized ESIPT Emission",
+                "section": "FullText",
+                "doi": "10.1002/chem.202402448",
+                "rrf_score": 0.012345679012345678,
+                "dense_score": 0.0,
+                "bm25_score": 13.997283977331403,
+                "rerank_score": 0.9286916851997375
+            }
+        ],
+        "usage": {
+            "completion_tokens": 465,
+            "prompt_tokens": 3592,
+            "total_tokens": 4057,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 3336
+        },
+        "elapsed_seconds": 11.642,
+        "created_at_utc": "2026-08-02T10:40:09.751193+00:00",
+        "output_file": "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json"
+    },
+    {
+        "query": "Which compound in the corpus has the largest reported Stokes shift, and what is its value?",
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "answer": "Based on the provided context, the compound with the largest reported Stokes shift is HBT-Py, with a Stokes shift of 213 nm [6].",
+        "sources": [
+            {
+                "source_number": 1,
+                "chunk_id": "10.1002/cphc.202400543_chunk_10",
+                "title": "CPL of Mellein and Related Natural Compounds: Analysis of the ESIPT Phenomenon",
+                "section": "FullText",
+                "doi": "10.1002/cphc.202400543",
+                "rrf_score": 0.012345679012345678,
+                "dense_score": 0.5051136016845703,
+                "bm25_score": 7.755130333131456,
+                "rerank_score": 0.8627632260322571
+            },
+            {
+                "source_number": 2,
+                "chunk_id": "10.1002/ajoc.201700179_chunk_3",
+                "title": "Exceedingly Large Stokes Shift Induced by Low‐Barrier H‐Bond‐Assisted Internal Charge Transfer",
+                "section": "FullText",
+                "doi": "10.1002/ajoc.201700179",
+                "rrf_score": 0.012987012987012988,
+                "dense_score": 0.5106661319732666,
+                "bm25_score": 8.705228668717016,
+                "rerank_score": 0.823549211025238
+            },
+            {
+                "source_number": 3,
+                "chunk_id": "10.1111/php.12130_chunk_12",
+                "title": "Photochemical and Thermal Stability of Some Dihydroxyacetophenones Used as <scp>UV</scp>‐<scp>MALDI</scp>‐<scp>MS</scp> Matrices",
+                "section": "FullText",
+                "doi": "10.1111/php.12130",
+                "rrf_score": 0.030158730158730156,
+                "dense_score": 0.5227088928222656,
+                "bm25_score": 15.42360993726598,
+                "rerank_score": 0.7690266370773315
+            },
+            {
+                "source_number": 4,
+                "chunk_id": "10.1002/cphc.201800579_chunk_3",
+                "title": "Substituent‐directed ESIPT‐coupled Aggregation‐induced Emission in Near‐infrared‐emitting Quinazoline Derivatives",
+                "section": "FullText",
+                "doi": "10.1002/cphc.201800579",
+                "rrf_score": 0.014285714285714285,
+                "dense_score": 0.0,
+                "bm25_score": 13.065375632949923,
+                "rerank_score": 0.7639909982681274
+            },
+            {
+                "source_number": 5,
+                "chunk_id": "10.1002/chem.202404141_chunk_12",
+                "title": "Amine‐Imine Tautomeric Excited State Intramolecular Proton Transfer in Metal‐Organic Frameworks: Alcohol and Anion Recognition",
+                "section": "FullText",
+                "doi": "10.1002/chem.202404141",
+                "rrf_score": 0.02964426877470356,
+                "dense_score": 0.5237612724304199,
+                "bm25_score": 14.386714831549737,
+                "rerank_score": 0.7629612684249878
+            },
+            {
+                "source_number": 6,
+                "chunk_id": "10.1002/ajoc.201700179_chunk_2",
+                "title": "Exceedingly Large Stokes Shift Induced by Low‐Barrier H‐Bond‐Assisted Internal Charge Transfer",
+                "section": "FullText",
+                "doi": "10.1002/ajoc.201700179",
+                "rrf_score": 0.015151515151515152,
+                "dense_score": 0.5341019034385681,
+                "bm25_score": 8.061958262954338,
+                "rerank_score": 0.7446451783180237
+            },
+            {
+                "source_number": 7,
+                "chunk_id": "10.1002/asia.201402779_chunk_10",
+                "title": "A Single 2‐(2′‐Hydroxyphenyl)benzothiazole Derivative Can Achieve Pure White‐Light Emission",
+                "section": "FullText",
+                "doi": "10.1002/asia.201402779",
+                "rrf_score": 0.016129032258064516,
+                "dense_score": 0.0,
+                "bm25_score": 16.45629754549112,
+                "rerank_score": 0.6839873194694519
+            },
+            {
+                "source_number": 8,
+                "chunk_id": "10.1002/poc.70018_chunk_23",
+                "title": "In‐Depth Insights Into the Excited State Intramolecular Proton Transfer of Biologically Active Triazene Derivatives of Oxazole",
+                "section": "FullText",
+                "doi": "10.1002/poc.70018",
+                "rrf_score": 0.01282051282051282,
+                "dense_score": 0.5105485916137695,
+                "bm25_score": 8.091225005535868,
+                "rerank_score": 0.6442692279815674
+            }
+        ],
+        "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 3078,
+            "total_tokens": 3109,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 2822
+        },
+        "elapsed_seconds": 9.007,
+        "created_at_utc": "2026-08-02T10:40:28.491482+00:00",
+        "output_file": "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json"
+    },
+    {
+        "query": "Compare the experimentally measured and TDDFT-calculated emission wavelengths for one ESIPT compound.",
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "answer": "For compound 1, the experimentally measured emission is attributed to the ESIPT process, and the major calculated vertical transition of the ESIPT tautomer has a wavelength of 372 nm, similar to the experimental spectrum [1]. For the benzimidazole compounds, the calculated fluorescence peaks of the S1-state 1-enol and 1-keto forms are 389 and 531 nm, which agree well with the experimental values of 400 and 515 nm, respectively [4]. For TPI-9, the theoretically predicted emission energies match the experimental emission energies, with the keto form calculated at 2.67 eV, close to the experimental value of 2.82 eV [6].",
+        "sources": [
+            {
+                "source_number": 1,
+                "chunk_id": "10.1002/chem.202201844_chunk_10",
+                "title": "Influence of the Intramolecular Hydrogen Bond on the Fluorescence of 2‐<i>ortho</i>‐Aminophenyl Pyridines",
+                "section": "FullText",
+                "doi": "10.1002/chem.202201844",
+                "rrf_score": 0.014492753623188406,
+                "dense_score": 0.0,
+                "bm25_score": 13.111447303098606,
+                "rerank_score": 0.981000542640686
+            },
+            {
+                "source_number": 2,
+                "chunk_id": "10.1002/ajoc.202000234_chunk_10",
+                "title": "A Near‐Infrared Emissive π‐Conjugated Polymer Consisting of an Excited‐State Intramolecular Proton Transfer Unit",
+                "section": "FullText",
+                "doi": "10.1002/ajoc.202000234",
+                "rrf_score": 0.013157894736842105,
+                "dense_score": 0.6540208458900452,
+                "bm25_score": 4.624399763405602,
+                "rerank_score": 0.9611343741416931
+            },
+            {
+                "source_number": 3,
+                "chunk_id": "10.1002/ajoc.202000234_chunk_18",
+                "title": "A Near‐Infrared Emissive π‐Conjugated Polymer Consisting of an Excited‐State Intramolecular Proton Transfer Unit",
+                "section": "FullText",
+                "doi": "10.1002/ajoc.202000234",
+                "rrf_score": 0.012658227848101266,
+                "dense_score": 0.6515092253684998,
+                "bm25_score": 5.93871521768393,
+                "rerank_score": 0.9604314565658569
+            },
+            {
+                "source_number": 4,
+                "chunk_id": "10.1002/poc.3868_chunk_12",
+                "title": "Theoretical insights into the ESIPT process for π‐conjugated benzimidazole compounds",
+                "section": "FullText",
+                "doi": "10.1002/poc.3868",
+                "rrf_score": 0.012987012987012988,
+                "dense_score": 0.0,
+                "bm25_score": 12.338656574327981,
+                "rerank_score": 0.9500318169593811
+            },
+            {
+                "source_number": 5,
+                "chunk_id": "10.1002/chem.202203399_chunk_18",
+                "title": "Experimental and Theoretical Exploration of ESIPT in a Systematically Constructed Series of Benzimidazole Based Schiff Base Probes: Application as Chemosensors",
+                "section": "FullText",
+                "doi": "10.1002/chem.202203399",
+                "rrf_score": 0.016129032258064516,
+                "dense_score": 0.6922324895858765,
+                "bm25_score": 5.678243626713626,
+                "rerank_score": 0.9476238489151001
+            },
+            {
+                "source_number": 6,
+                "chunk_id": "10.1002/chem.202203652_chunk_8",
+                "title": "A Selective Excited‐State Intramolecular‐Proton‐Transfer (ESIPT) Sensor for Copper(II) Based on Chelation‐Enhanced Quenching and “Off‐On” Detection of Amino Acids",
+                "section": "FullText",
+                "doi": "10.1002/chem.202203652",
+                "rrf_score": 0.011235955056179775,
+                "dense_score": 0.6466504335403442,
+                "bm25_score": 4.090917282737148,
+                "rerank_score": 0.9307701587677002
+            },
+            {
+                "source_number": 7,
+                "chunk_id": "10.1002/ejoc.202500630_chunk_16",
+                "title": "Green Multicomponent One‐Pot Synthesis of 2‐(2′‐Hydroxyphenyl)Imidazo[1,2‐a]Pyridine Analogs with an Intramolecular Hydrogen‐Bonded Eight‐Membered Ring Exhibiting Excited‐State Intramolecular Proton Transfer Luminescence",
+                "section": "FullText",
+                "doi": "10.1002/ejoc.202500630",
+                "rrf_score": 0.013157894736842105,
+                "dense_score": 0.0,
+                "bm25_score": 12.42390607958696,
+                "rerank_score": 0.9215673208236694
+            },
+            {
+                "source_number": 8,
+                "chunk_id": "10.1002/chem.202401451_chunk_11",
+                "title": "AIE‐ESIPT Photoluminescent Probe Based on 3‐(3‐Hydroxypyridin‐2‐yl)isoquinolin‐4‐ol for the Detection of Intracellular Hydrogen Peroxide",
+                "section": "FullText",
+                "doi": "10.1002/chem.202401451",
+                "rrf_score": 0.03128054740957967,
+                "dense_score": 0.6739159822463989,
+                "bm25_score": 15.89513092152858,
+                "rerank_score": 0.9120597839355469
+            }
+        ],
+        "usage": {
+            "completion_tokens": 141,
+            "prompt_tokens": 3728,
+            "total_tokens": 3869,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 3472
+        },
+        "elapsed_seconds": 10.091,
+        "created_at_utc": "2026-08-02T10:41:05.359539+00:00",
+        "output_file": "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json"
+    },
+    {
+        "query": "How does solvent polarity affect the relative intensities of enol and keto emission in ESIPT fluorophores?",
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "answer": "Solvent polarity affects the relative intensities of enol and keto emission in ESIPT fluorophores in several ways. In polar solvents, intermolecular hydrogen bonding can form between the solvent and the proton of the ESIPT molecule, which suppresses the intramolecular hydrogen bond and thus the ESIPT process, so the enol emission becomes dominant [2]. Conversely, in non-polar or weakly polar solvents, the ESIPT process proceeds and only the keto emission is observed [2][3]. For example, in one study, molecules in low-to-moderate polarity solvents (toluene, THF, dioxane, chloroform) showed pure keto emission, whereas in the high-polarity solvent acetonitrile, pure enol emission was seen because the nitrile group stabilizes the enol form through C≡N···H-O intermolecular hydrogen bonding, weakening the proton transfer rate [6]. Additionally, in another case, as solvent polarity decreased, the excited-state enol form transitioned to the excited-state keto form, with emission peaks shifting accordingly [5]. The enol emission is also affected by solvent polarity while the keto emission is relatively stable in some systems [1].",
+        "sources": [
+            {
+                "source_number": 1,
+                "chunk_id": "10.1002/bio.70232_chunk_10",
+                "title": "Fine‐Tuning Molecular Structure of Salicylaldehyde Schiff Base for Solid‐State Photochromic Mechanism",
+                "section": "FullText",
+                "doi": "10.1002/bio.70232",
+                "rrf_score": 0.025989268947015427,
+                "dense_score": 0.6781740188598633,
+                "bm25_score": 14.314164496160782,
+                "rerank_score": 0.9916408061981201
+            },
+            {
+                "source_number": 2,
+                "chunk_id": "10.1002/asia.202200266_chunk_13",
+                "title": "Hydroxy‐Tetraphenylimidazole Derivatives as Efficient Blue Emissive Materials for Electroluminescent Devices",
+                "section": "FullText",
+                "doi": "10.1002/asia.202200266",
+                "rrf_score": 0.03149801587301587,
+                "dense_score": 0.6984829306602478,
+                "bm25_score": 18.220430439857047,
+                "rerank_score": 0.9902477860450745
+            },
+            {
+                "source_number": 3,
+                "chunk_id": "10.1111/php.12393_chunk_12",
+                "title": "Absorption and Emission Sensitivity of 2‐(2′‐Hydroxyphenyl)benzoxazole to Solvents and Impurities",
+                "section": "FullText",
+                "doi": "10.1111/php.12393",
+                "rrf_score": 0.03076923076923077,
+                "dense_score": 0.6867715120315552,
+                "bm25_score": 17.615347169105593,
+                "rerank_score": 0.9848433136940002
+            },
+            {
+                "source_number": 4,
+                "chunk_id": "10.1002/adom.202400733_chunk_7",
+                "title": "Multicolor Polymer Mechanochromism from an Ultrasensitive Concentration‐Dependent Excited State Intramolecular Proton Transfer Mechanophore",
+                "section": "FullText",
+                "doi": "10.1002/adom.202400733",
+                "rrf_score": 0.014285714285714285,
+                "dense_score": 0.0,
+                "bm25_score": 16.25690953531861,
+                "rerank_score": 0.9788591861724854
+            },
+            {
+                "source_number": 5,
+                "chunk_id": "10.1002/chem.202501038_chunk_7",
+                "title": "Polyimides with Excited‐State Intramolecular Proton Transfer and Room‐Temperature Phosphorescence Properties by End‐capping",
+                "section": "FullText",
+                "doi": "10.1002/chem.202501038",
+                "rrf_score": 0.014492753623188406,
+                "dense_score": 0.0,
+                "bm25_score": 16.311263597504972,
+                "rerank_score": 0.9782589673995972
+            },
+            {
+                "source_number": 6,
+                "chunk_id": "10.1002/adpr.202100141_chunk_14",
+                "title": "Solid‐State Fluorophores with Combined Excited‐State Intramolecular Proton Transfer‐Aggregation‐Induced Emission as Efficient Emitters for Electroluminescent Devices",
+                "section": "FullText",
+                "doi": "10.1002/adpr.202100141",
+                "rrf_score": 0.031544957774465976,
+                "dense_score": 0.7335051894187927,
+                "bm25_score": 17.612424442454337,
+                "rerank_score": 0.9779459238052368
+            },
+            {
+                "source_number": 7,
+                "chunk_id": "10.1002/chem.201803938_chunk_2",
+                "title": "Nitrostyrene‐Modified 2‐(2‐Hydroxyphenyl)benzothiazole: Enol‐Emission Solvatochromism by ESICT‐ESIPT and Aggregation‐Induced Emission Enhancement",
+                "section": "FullText",
+                "doi": "10.1002/chem.201803938",
+                "rrf_score": 0.016129032258064516,
+                "dense_score": 0.0,
+                "bm25_score": 19.379990817710823,
+                "rerank_score": 0.9734922647476196
+            },
+            {
+                "source_number": 8,
+                "chunk_id": "10.1002/poc.4320_chunk_2",
+                "title": "Theoretical insights into effects of solvent polarity on excited‐state N–H proton transfer behavior for a new fluorophore of 3‐tosylamino‐<i>N</i>‐cyclohexylphthalimide",
+                "section": "FullText",
+                "doi": "10.1002/poc.4320",
+                "rrf_score": 0.015151515151515152,
+                "dense_score": 0.6866174936294556,
+                "bm25_score": 10.307998868326447,
+                "rerank_score": 0.9724501967430115
+            }
+        ],
+        "usage": {
+            "completion_tokens": 236,
+            "prompt_tokens": 3417,
+            "total_tokens": 3653,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 3161
+        },
+        "elapsed_seconds": 10.254,
+        "created_at_utc": "2026-08-02T10:41:56.137662+00:00",
+        "output_file": "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json"
+    },
+    {
+        "query": "What computational methods and basis sets were used to calculate the ESIPT proton-transfer potential-energy surfaces?",
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "answer": "The computational methods and basis sets used to calculate ESIPT proton-transfer potential-energy surfaces vary across studies.\n\nIn one study, the wB97XD functional with the mixed GENECP basis set was used, applying 6-311+G(d,p) for C, N, H, and O and SDD for lutetium, with IEF-PCM for MeOH [1]. Transition states for the enol and keto forms were calculated at the wB97XD/6-311+G(d,p) level [1].\n\nAnother study used DFT and TD-DFT with the B3LYP-D3 functional and Def2-TZVP basis set in vacuum, and also evaluated the PES with wB97X-D3/aug-cc-pVDZ [2].\n\nA third study used DFT and TD-DFT with B3LYP and TZVP basis sets, employing the IEFPCM model for solvents, and constructed S0 and S1 PESs by twisting the OH bond and increasing the O-H distance [3].\n\nAnother work used DFT and TDDFT methods at the TDDFT/B3LYP level to construct S0 and S1 PESs via constrained optimizations varying the O-H distance [4].\n\nOne study used DFT and TDDFT with the CAM-B3LYP functional and TZVP basis set to calculate potential energy curves [5].\n\nAnother used the M06-2X functional with 6-31G(d) for geometry optimizations and 6-311+G(2d,p) for transition-energy calculations, locating transition states with one imaginary frequency [6].\n\nA CASSCF/CASPT2 study obtained constrained energy profiles by fixing the N12H1 distance, with CASPT2 single-point energies using the 6-31G* basis set and a 6e/6o active space, and a larger CAS(10e/9o) for one compound [7].\n\nFinally, one study used B3LYP/6-31G(d,p) for ground-state PESs at fixed O-H distances, and CAM-B3LYP/6-31G(d,p) for vertical excited energies to construct S1 potential-energy curves [8].",
+        "sources": [
+            {
+                "source_number": 1,
+                "chunk_id": "10.1002/asia.202401432_chunk_23",
+                "title": "Exploration of ESIPT in 4,6‐ <i>O</i> ‐Ethylidene‐ <i>N</i> ‐(2‐hydroxybenzylidene)‐β‐D‐glucopyranosylamine and Its Application in Selective Turn‐on Response Toward Lu(III) ion",
+                "section": "FullText",
+                "doi": "10.1002/asia.202401432",
+                "rrf_score": 0.015873015873015872,
+                "dense_score": 0.0,
+                "bm25_score": 22.74522872380155,
+                "rerank_score": 0.9913793802261353
+            },
+            {
+                "source_number": 2,
+                "chunk_id": "10.1111/php.13991_chunk_11",
+                "title": "Revealing the <scp>ESIPT</scp> process in benzoxazole fluorophores within polymeric matrices through theory and experiment",
+                "section": "FullText",
+                "doi": "10.1111/php.13991",
+                "rrf_score": 0.02402186421173763,
+                "dense_score": 0.630380392074585,
+                "bm25_score": 17.563019362006838,
+                "rerank_score": 0.9859390258789062
+            },
+            {
+                "source_number": 3,
+                "chunk_id": "10.1002/poc.3901_chunk_1",
+                "title": "Excited‐state intramolecular proton transfer of 6‐amino‐2‐(2′‐hydroxyphenyl) benzoxazole (6A‐HBO) in different solvents",
+                "section": "FullText",
+                "doi": "10.1002/poc.3901",
+                "rrf_score": 0.014925373134328358,
+                "dense_score": 0.0,
+                "bm25_score": 20.42399052377927,
+                "rerank_score": 0.9857921600341797
+            },
+            {
+                "source_number": 4,
+                "chunk_id": "10.1002/poc.3989_chunk_17",
+                "title": "Investigation on the excited state intramolecular proton transfer process for the novel 2‐(3,5‐dichloro‐2‐hydroxy‐phenyl)‐benzooxazole‐5‐carboxylicacid system",
+                "section": "FullText",
+                "doi": "10.1002/poc.3989",
+                "rrf_score": 0.0315136476426799,
+                "dense_score": 0.649031400680542,
+                "bm25_score": 24.341651403536922,
+                "rerank_score": 0.9708707928657532
+            },
+            {
+                "source_number": 5,
+                "chunk_id": "10.1002/poc.70072_chunk_15",
+                "title": "Design of a Fluorescent Probe for Hydrogen Peroxide Detection in <scp> <i>Escherichia coli</i> </scp> Fermentation Broth Based on ESIPT Mechanism",
+                "section": "FullText",
+                "doi": "10.1002/poc.70072",
+                "rrf_score": 0.014084507042253521,
+                "dense_score": 0.0,
+                "bm25_score": 19.175634572409855,
+                "rerank_score": 0.9691740870475769
+            },
+            {
+                "source_number": 6,
+                "chunk_id": "10.1002/chem.201700299_chunk_51",
+                "title": "On the Fine‐Tuning of the Excited‐State Intramolecular Proton Transfer (ESIPT) Process in 2‐(2′‐Hydroxybenzofuran)benzazole (HBBX) Dyes",
+                "section": "FullText",
+                "doi": "10.1002/chem.201700299",
+                "rrf_score": 0.015625,
+                "dense_score": 0.6562663912773132,
+                "bm25_score": 14.229637837365601,
+                "rerank_score": 0.9685490131378174
+            },
+            {
+                "source_number": 7,
+                "chunk_id": "10.1002/jcc.24216_chunk_9",
+                "title": "A <scp>CASSCF/CASPT</scp>2 insight into excited‐state intramolecular proton transfer of four imidazole derivatives",
+                "section": "FullText",
+                "doi": "10.1002/jcc.24216",
+                "rrf_score": 0.02964254577157803,
+                "dense_score": 0.661142110824585,
+                "bm25_score": 18.06199476835524,
+                "rerank_score": 0.9623942971229553
+            },
+            {
+                "source_number": 8,
+                "chunk_id": "10.1002/asia.201402779_chunk_14",
+                "title": "A Single 2‐(2′‐Hydroxyphenyl)benzothiazole Derivative Can Achieve Pure White‐Light Emission",
+                "section": "FullText",
+                "doi": "10.1002/asia.201402779",
+                "rrf_score": 0.01639344262295082,
+                "dense_score": 0.0,
+                "bm25_score": 25.129128646579492,
+                "rerank_score": 0.958482563495636
+            }
+        ],
+        "usage": {
+            "completion_tokens": 457,
+            "prompt_tokens": 3613,
+            "total_tokens": 4070,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 3357
+        },
+        "elapsed_seconds": 11.802,
+        "created_at_utc": "2026-08-02T10:42:35.216425+00:00",
+        "output_file": "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json"
+    },
+    {
+        "query": "Is the proton-transfer process reported as barrierless in all ESIPT compounds? Explain the evidence and exceptions",
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "answer": "The proton-transfer process is not reported as barrierless in all ESIPT compounds; evidence shows it can involve finite, measurable barriers in some cases.\n\nFor example, in hydroxynaphthaldehyde compounds HN12, HN21, and HN23, the S1 potential energy surface reveals a double-well character with small or no energy barrier. The barrier for conversion of the N-form to the PT-form on the S1 surface is about 1.266 kcal/mol for HN12 and about 1.947 kcal/mol for HN21, whereas the PEC for ESIPT in HN23 is predicted to be essentially barrierless [2]. These values come from TDDFT/B3LYP/6-31G** calculations, and although the process is essentially barrierless in all three compounds, close inspection of the potential energy curves reveals subtle differences in barrier heights [5].\n\nIn the thiazole complex BTHMB, the forward proton transfer reaction barrier in the S1 state is 0.23, 0.27, 0.31, and 0.39 kcal/mol in ACN, DCM, CHCl3, and DOX solvents, respectively, which is significantly lower than the reverse barrier, favoring ESIPT [7]. This indicates a small but nonzero barrier rather than a strictly barrierless process.\n\nFor 2-hydroxybenzophenone (2-HOBP) derivatives, one theoretical paper predicted that ESIPT is essentially a barrierless process that leads to the keto form in the excited state [4]. However, this emission from the excited-state keto tautomer has never been demonstrated experimentally on 2-HOBP analogues [4].\n\nAdditionally, for N-H-type intramolecular hydrogen-bonded systems, the lower acidity of the N-H proton and the associated weaker hydrogen bond may result in a finite rate of ESIPT, which is suitable for experimental exploration [3]. This contrasts with many O-H intramolecular hydrogen-bonded systems, where ESIPT is a highly exergonic process that takes place essentially without a barrier [3].\n\nIn summary, while many ESIPT systems are essentially barrierless, others, such as HN12, HN21, and BTHMB, exhibit small but finite barriers, and N-H-type systems may show finite rates. The evidence is sufficient to conclude that barrierless behavior is not universal.",
+        "sources": [
+            {
+                "source_number": 1,
+                "chunk_id": "10.1002/cphc.201100885_chunk_3",
+                "title": "Evidence for Two‐Photon Absorption‐Induced ESIPT of Chromophores Containing Hydroxyl and Imino Groups",
+                "section": "FullText",
+                "doi": "10.1002/cphc.201100885",
+                "rrf_score": 0.015625,
+                "dense_score": 0.0,
+                "bm25_score": 16.266113756844252,
+                "rerank_score": 0.9964003562927246
+            },
+            {
+                "source_number": 2,
+                "chunk_id": "10.1002/jcc.21592_chunk_37",
+                "title": "Inequivalence of substitution pairs in hydroxynaphthaldehyde: A theoretical measurement by intramolecular hydrogen bond strength, aromaticity, and excited‐state intramolecular proton transfer reaction",
+                "section": "FullText",
+                "doi": "10.1002/jcc.21592",
+                "rrf_score": 0.014705882352941176,
+                "dense_score": 0.0,
+                "bm25_score": 14.239271422485185,
+                "rerank_score": 0.9947479367256165
+            },
+            {
+                "source_number": 3,
+                "chunk_id": "10.1002/chem.201602425_chunk_3",
+                "title": "N−H‐Type Excited‐State Proton Transfer in Compounds Possessing a Seven‐Membered‐Ring Intramolecular Hydrogen Bond",
+                "section": "FullText",
+                "doi": "10.1002/chem.201602425",
+                "rrf_score": 0.01639344262295082,
+                "dense_score": 0.6831204891204834,
+                "bm25_score": 7.027205320165498,
+                "rerank_score": 0.9929538369178772
+            },
+            {
+                "source_number": 4,
+                "chunk_id": "10.1002/cphc.201402703_chunk_2",
+                "title": "A Reevaluation of the Photolytic Properties of 2‐Hydroxybenzophenone‐Based UV Sunscreens: Are Chemical Sunscreens Inoffensive?",
+                "section": "FullText",
+                "doi": "10.1002/cphc.201402703",
+                "rrf_score": 0.014925373134328358,
+                "dense_score": 0.0,
+                "bm25_score": 15.45416453618466,
+                "rerank_score": 0.9909255504608154
+            },
+            {
+                "source_number": 5,
+                "chunk_id": "10.1002/jcc.21592_chunk_38",
+                "title": "Inequivalence of substitution pairs in hydroxynaphthaldehyde: A theoretical measurement by intramolecular hydrogen bond strength, aromaticity, and excited‐state intramolecular proton transfer reaction",
+                "section": "FullText",
+                "doi": "10.1002/jcc.21592",
+                "rrf_score": 0.01639344262295082,
+                "dense_score": 0.0,
+                "bm25_score": 19.320126622299014,
+                "rerank_score": 0.9829574227333069
+            },
+            {
+                "source_number": 6,
+                "chunk_id": "10.1002/cphc.201402703_chunk_7",
+                "title": "A Reevaluation of the Photolytic Properties of 2‐Hydroxybenzophenone‐Based UV Sunscreens: Are Chemical Sunscreens Inoffensive?",
+                "section": "FullText",
+                "doi": "10.1002/cphc.201402703",
+                "rrf_score": 0.015151515151515152,
+                "dense_score": 0.0,
+                "bm25_score": 15.671002506467886,
+                "rerank_score": 0.9783982038497925
+            },
+            {
+                "source_number": 7,
+                "chunk_id": "10.1002/poc.4328_chunk_11",
+                "title": "Theoretical study on excited state intramolecular proton transfer mechanism of thiazole complex in different kinds of solvents",
+                "section": "FullText",
+                "doi": "10.1002/poc.4328",
+                "rrf_score": 0.0125,
+                "dense_score": 0.6547549962997437,
+                "bm25_score": 9.308099426955708,
+                "rerank_score": 0.9612594842910767
+            },
+            {
+                "source_number": 8,
+                "chunk_id": "10.1002/ejoc.201801590_chunk_3",
+                "title": "Ethynyl‐Tolyl Extended 2‐(2′‐Hydroxyphenyl)benzoxazole Dyes: Solution and Solid‐state Excited‐State Intramolecular Proton Transfer (ESIPT) Emitters",
+                "section": "FullText",
+                "doi": "10.1002/ejoc.201801590",
+                "rrf_score": 0.015384615384615385,
+                "dense_score": 0.6744595766067505,
+                "bm25_score": 6.44371507070392,
+                "rerank_score": 0.9599300622940063
+            }
+        ],
+        "usage": {
+            "completion_tokens": 471,
+            "prompt_tokens": 3209,
+            "total_tokens": 3680,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 2953
+        },
+        "elapsed_seconds": 11.954,
+        "created_at_utc": "2026-08-02T10:42:49.934415+00:00",
+        "output_file": "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json"
+    },
+    {
+        "query": "For DOI 10.1021/acs.jpcc.8b03248, what fluorescence wavelength and environmental response were reported?",
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "answer": "The context provided does not contain any information about DOI 10.1021/acs.jpcc.8b03248. No fluorescence wavelength or environmental response for that publication is reported in the numbered passages. The evidence is insufficient to answer the question.",
+        "sources": [
+            {
+                "source_number": 1,
+                "chunk_id": "10.1002/poc.70072_chunk_10",
+                "title": "Design of a Fluorescent Probe for Hydrogen Peroxide Detection in <scp> <i>Escherichia coli</i> </scp> Fermentation Broth Based on ESIPT Mechanism",
+                "section": "FullText",
+                "doi": "10.1002/poc.70072",
+                "rrf_score": 0.014492753623188406,
+                "dense_score": 0.5875773429870605,
+                "bm25_score": 9.770632519285247,
+                "rerank_score": 0.37813395261764526
+            },
+            {
+                "source_number": 2,
+                "chunk_id": "10.1002/asia.202401676_chunk_19",
+                "title": "Dual‐Mode Ratiometric ESIPT Probes for Vapor‐Phase Detection of a Pulmonary Agent: Leveraging Machine Learning for High‐Precision Quantitative Analysis",
+                "section": "FullText",
+                "doi": "10.1002/asia.202401676",
+                "rrf_score": 0.016129032258064516,
+                "dense_score": 0.6034627556800842,
+                "bm25_score": 6.506134107855113,
+                "rerank_score": 0.340969979763031
+            },
+            {
+                "source_number": 3,
+                "chunk_id": "10.1002/poc.4559_chunk_23",
+                "title": "Effect of Cucurbit[7]uril on contrasting binding with flavonoids: Insights from spectroscopy and calorimetric studies",
+                "section": "FullText",
+                "doi": "10.1002/poc.4559",
+                "rrf_score": 0.015873015873015872,
+                "dense_score": 0.6007545590400696,
+                "bm25_score": 5.070405181065292,
+                "rerank_score": 0.3095407783985138
+            },
+            {
+                "source_number": 4,
+                "chunk_id": "10.1002/advs.202405596_chunk_33",
+                "title": "AI‐Powered Mining of Highly Customized and Superior ESIPT‐Based Fluorescent Probes",
+                "section": "FullText",
+                "doi": "10.1002/advs.202405596",
+                "rrf_score": 0.015625,
+                "dense_score": 0.5924655199050903,
+                "bm25_score": 4.258832593122046,
+                "rerank_score": 0.17482124269008636
+            },
+            {
+                "source_number": 5,
+                "chunk_id": "10.1002/chem.201900722_chunk_19",
+                "title": "Tuning Emission Wavelength of Polymorphous Crystal via Controllable Alkyl Chain Stacking and Its Vapor‐ and Thermo‐Responsive Fluorescence",
+                "section": "FullText",
+                "doi": "10.1002/chem.201900722",
+                "rrf_score": 0.014285714285714285,
+                "dense_score": 0.586696982383728,
+                "bm25_score": 6.903325581689032,
+                "rerank_score": 0.1568092554807663
+            },
+            {
+                "source_number": 6,
+                "chunk_id": "10.1002/poc.4559_chunk_22",
+                "title": "Effect of Cucurbit[7]uril on contrasting binding with flavonoids: Insights from spectroscopy and calorimetric studies",
+                "section": "FullText",
+                "doi": "10.1002/poc.4559",
+                "rrf_score": 0.012658227848101266,
+                "dense_score": 0.5802526473999023,
+                "bm25_score": 1.2128770794925245,
+                "rerank_score": 0.14746513962745667
+            },
+            {
+                "source_number": 7,
+                "chunk_id": "10.1002/chem.202502388_figure_3",
+                "title": "New ESIPT‐Dyes of Record Capacity to Fluorescence Detection of H‐Bond Donor and Acceptor Molecules, Including Local Water Concentration",
+                "section": "figure",
+                "doi": "10.1002/chem.202502388",
+                "rrf_score": 0.0136986301369863,
+                "dense_score": 0.5828045010566711,
+                "bm25_score": 9.2614492156867,
+                "rerank_score": 0.1252080649137497
+            }
+        ],
+        "usage": {
+            "completion_tokens": 49,
+            "prompt_tokens": 2380,
+            "total_tokens": 2429,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 2124
+        },
+        "elapsed_seconds": 9.733,
+        "created_at_utc": "2026-08-02T10:43:14.368188+00:00",
+        "output_file": "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json"
+    },
+    {
+        "query": "For DOI 10.1002/chem.202502388, what fluorescence wavelength and environmental response were reported?",
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "answer": "The context provided does not contain any information about DOI 10.1002/chem.202502388. The numbered passages cover other DOIs and topics, but none report fluorescence wavelength or environmental response for that specific DOI. Evidence is insufficient to answer the question.",
+        "sources": [
+            {
+                "source_number": 1,
+                "chunk_id": "10.1002/chem.201900722_chunk_5",
+                "title": "Tuning Emission Wavelength of Polymorphous Crystal via Controllable Alkyl Chain Stacking and Its Vapor‐ and Thermo‐Responsive Fluorescence",
+                "section": "FullText",
+                "doi": "10.1002/chem.201900722",
+                "rrf_score": 0.014285714285714285,
+                "dense_score": 0.0,
+                "bm25_score": 14.044588013015066,
+                "rerank_score": 0.5874119997024536
+            },
+            {
+                "source_number": 2,
+                "chunk_id": "10.1002/asia.202401676_chunk_19",
+                "title": "Dual‐Mode Ratiometric ESIPT Probes for Vapor‐Phase Detection of a Pulmonary Agent: Leveraging Machine Learning for High‐Precision Quantitative Analysis",
+                "section": "FullText",
+                "doi": "10.1002/asia.202401676",
+                "rrf_score": 0.015384615384615385,
+                "dense_score": 0.5867513418197632,
+                "bm25_score": 6.506134107855113,
+                "rerank_score": 0.4087257981300354
+            },
+            {
+                "source_number": 3,
+                "chunk_id": "10.1002/poc.70072_chunk_10",
+                "title": "Design of a Fluorescent Probe for Hydrogen Peroxide Detection in <scp> <i>Escherichia coli</i> </scp> Fermentation Broth Based on ESIPT Mechanism",
+                "section": "FullText",
+                "doi": "10.1002/poc.70072",
+                "rrf_score": 0.012345679012345678,
+                "dense_score": 0.5706656575202942,
+                "bm25_score": 9.770632519285247,
+                "rerank_score": 0.3585812747478485
+            },
+            {
+                "source_number": 4,
+                "chunk_id": "10.1002/chem.202402448_chunk_11",
+                "title": "Stimuli‐Induced Fluorescence Switching in Azine‐Containing Fluorophores Displaying Resonance‐Stabilized ESIPT Emission",
+                "section": "FullText",
+                "doi": "10.1002/chem.202402448",
+                "rrf_score": 0.011627906976744186,
+                "dense_score": 0.5688439607620239,
+                "bm25_score": 5.6894837484690886,
+                "rerank_score": 0.34182003140449524
+            },
+            {
+                "source_number": 5,
+                "chunk_id": "10.1002/poc.4559_chunk_23",
+                "title": "Effect of Cucurbit[7]uril on contrasting binding with flavonoids: Insights from spectroscopy and calorimetric studies",
+                "section": "FullText",
+                "doi": "10.1002/poc.4559",
+                "rrf_score": 0.014925373134328358,
+                "dense_score": 0.5832129716873169,
+                "bm25_score": 5.070405181065292,
+                "rerank_score": 0.32380199432373047
+            }
+        ],
+        "usage": {
+            "completion_tokens": 53,
+            "prompt_tokens": 2186,
+            "total_tokens": 2239,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 1930
+        },
+        "elapsed_seconds": 11.874,
+        "created_at_utc": "2026-08-02T10:44:04.051185+00:00",
+        "output_file": "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json"
+    },
+    {
+        "query": "Give the exact PLQY of every ESIPT compound in the database.",
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "answer": "The context does not provide a complete database of PLQY values for every ESIPT compound. It contains PLQY values only for specific compounds in specific studies.\n\nFor the sterically hindered HBO emitters, PLQY values recorded as absolute with an integration sphere are 45–68% in the solid state, regardless of solvent [2].\n\nFor the coordination polymer study, PLQY values are given for HPI2C-F (35.0%), HPI2C-3F (44.8%), HPI2C (9.0%), HPI2C-2F (6.0%), Cd-HPI2C-F (58.7%) and LIFM-101 (21.8%) [4].\n\nThe other passages contain numerical tables and experimental details but do not explicitly list PLQY values for all ESIPT compounds in a database. Therefore, the exact PLQY of every ESIPT compound cannot be provided from the given context.",
+        "sources": [
+            {
+                "source_number": 1,
+                "chunk_id": "10.1002/chem.201700299_chunk_9",
+                "title": "On the Fine‐Tuning of the Excited‐State Intramolecular Proton Transfer (ESIPT) Process in 2‐(2′‐Hydroxybenzofuran)benzazole (HBBX) Dyes",
+                "section": "FullText",
+                "doi": "10.1002/chem.201700299",
+                "rrf_score": 0.011627906976744186,
+                "dense_score": 0.529924750328064,
+                "bm25_score": 0.39611032192925916,
+                "rerank_score": 0.5222329497337341
+            },
+            {
+                "source_number": 2,
+                "chunk_id": "10.1002/ejoc.202200661_chunk_18",
+                "title": "Sterically Hindered 2‐(2’‐Hydroxyphenyl)benzoxazole (HBO) Emitters: Synthesis, Spectroscopic Studies, and Theoretical Calculations",
+                "section": "FullText",
+                "doi": "10.1002/ejoc.202200661",
+                "rrf_score": 0.02506265664160401,
+                "dense_score": 0.5302432179450989,
+                "bm25_score": 8.349732517989345,
+                "rerank_score": 0.4582799971103668
+            },
+            {
+                "source_number": 3,
+                "chunk_id": "10.1002/chem.201700299_chunk_10",
+                "title": "On the Fine‐Tuning of the Excited‐State Intramolecular Proton Transfer (ESIPT) Process in 2‐(2′‐Hydroxybenzofuran)benzazole (HBBX) Dyes",
+                "section": "FullText",
+                "doi": "10.1002/chem.201700299",
+                "rrf_score": 0.013513513513513514,
+                "dense_score": 0.5351934432983398,
+                "bm25_score": 0.3880528371267285,
+                "rerank_score": 0.41811302304267883
+            },
+            {
+                "source_number": 4,
+                "chunk_id": "10.1002/adom.202303025_chunk_11",
+                "title": "TADF Regulation by Tuning Keto‐Energy Levels, ISC/RISC Equilibrium in Coordination Polymers with Excited State Intramolecular Proton Transfer (ESIPT)",
+                "section": "FullText",
+                "doi": "10.1002/adom.202303025",
+                "rrf_score": 0.015151515151515152,
+                "dense_score": 0.0,
+                "bm25_score": 10.911732114964497,
+                "rerank_score": 0.272422730922699
+            },
+            {
+                "source_number": 5,
+                "chunk_id": "10.1002/chem.201902673_chunk_26",
+                "title": "Polarity‐Induced Excited‐State Intramolecular Proton Transfer (ESIPT) in a Pair of Supramolecular Isomeric Multifunctional Dynamic Metal–Organic Frameworks",
+                "section": "FullText",
+                "doi": "10.1002/chem.201902673",
+                "rrf_score": 0.012195121951219513,
+                "dense_score": 0.5305929183959961,
+                "bm25_score": 0.4784193153985092,
+                "rerank_score": 0.2542358338832855
+            },
+            {
+                "source_number": 6,
+                "chunk_id": "10.1002/asia.202401217_chunk_15",
+                "title": "Electronic Substitution Effect on ESIPT‐Driven pH and Amine Sensing: Exploring Mechanism",
+                "section": "FullText",
+                "doi": "10.1002/asia.202401217",
+                "rrf_score": 0.013888888888888888,
+                "dense_score": 0.0,
+                "bm25_score": 9.109857109549758,
+                "rerank_score": 0.23622556030750275
+            },
+            {
+                "source_number": 7,
+                "chunk_id": "10.1002/asia.202401432_chunk_21",
+                "title": "Exploration of ESIPT in 4,6‐ <i>O</i> ‐Ethylidene‐ <i>N</i> ‐(2‐hydroxybenzylidene)‐β‐D‐glucopyranosylamine and Its Application in Selective Turn‐on Response Toward Lu(III) ion",
+                "section": "FullText",
+                "doi": "10.1002/asia.202401432",
+                "rrf_score": 0.014492753623188406,
+                "dense_score": 0.540641188621521,
+                "bm25_score": 0.6416287710492997,
+                "rerank_score": 0.19886139035224915
+            }
+        ],
+        "usage": {
+            "completion_tokens": 198,
+            "prompt_tokens": 4705,
+            "total_tokens": 4903,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 4449
+        },
+        "elapsed_seconds": 11.986,
+        "created_at_utc": "2026-08-02T10:44:47.876430+00:00",
+        "output_file": "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json"
+    },
+    {
+        "query": "What is the current stock price of NVIDIA?",
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "answer": "No relevant evidence was found in the indexed corpus.",
+        "sources": [],
+        "usage": null,
+        "elapsed_seconds": 9.886,
+        "created_at_utc": "2026-08-02T10:45:02.436722+00:00",
+        "output_file": "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json"
+    },
+    {
+        "query": "Explain ESIPT to an undergraduate chemistry student.",
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "answer": "ESIPT stands for excited-state intramolecular proton transfer. It is a phototautomerization process in which a hydrogen proton transfers to an electronegative atom through an intramolecular hydrogen bond [4]. It is a kind of chemical reaction related to hydrogen bonds and is often considered a prototype of proton-transfer reactions that are basic for chemistry and biochemistry [1].\n\nThe process works like this. Upon electronic excitation, the stable ground-state structure, called the enol form, is projected onto an excited-state potential energy surface where the position of the proton becomes unstable [1]. The energy difference between the local excited state and the relaxed excited state provides the driving force for transferring the proton, while the slope of the surface connecting these two points determines the relative kinetics [1]. During ESIPT, the excited-state enol form (enol*) converts into the excited-state product, called the keto form (keto*), which is the proton-transferred tautomer [1]. ESIPT is a four-step cyclic process in which keto-enol tautomerisation occurs upon photoexcitation, resulting in dual emission from the excited enol and keto forms [8].\n\nA key feature of ESIPT is the large Stokes shift. The keto* form can emit a second fluorescence that is distinct from that of the enol* structure, and the significant Stokes shift can be as large as 6000 to 12000 cm^-1 [1]. Other sources report a range of 6000 to 10000 cm^-1 [6]. Generally, the emission of enol compounds appears at lower wavelengths than that of the corresponding keto form [8]. This large spectral separation between absorption and emission bands is a hallmark of ESIPT [7].\n\nESIPT requires a strong intramolecular hydrogen bond, typically between a proton acceptor such as nitrogen or carbonyl oxygen and a donor such as O-H or N-H [1]. The presence of a donor-hydrogen-acceptor type of hydrogen bonding is responsible for the keto-enamine-enolimine tautomerism that leads to ESIPT [8]. The process is ultrafast, occurring in less than a picosecond [6].\n\nESIPT is important because it has catalyzed the advancement of innovative photoactive materials across chemistry and materials science, leading to developments in optical sensors, light-emitting diodes, lasing materials, radiation scintillators, and imaging agents [3]. It is also frequently used to develop versatile fluorescence probes and organic light-emitting diodes because a huge Stokes shift can be achieved through the ESIPT effect [4].",
+        "sources": [
+            {
+                "source_number": 1,
+                "chunk_id": "10.1002/poc.3821_chunk_5",
+                "title": "A theoretical study on the ESPT mechanism for a novel Bis‐HPBT fluorophore",
+                "section": "FullText",
+                "doi": "10.1002/poc.3821",
+                "rrf_score": 0.0125,
+                "dense_score": 0.6239851117134094,
+                "bm25_score": 3.8535225840119773,
+                "rerank_score": 0.6661351323127747
+            },
+            {
+                "source_number": 2,
+                "chunk_id": "10.1002/asia.70448_chunk_32",
+                "title": "Metal‐Free Synthesis of Hydroxybenzimidazole‐Derived ESIPT‐AIE Fluorophore Showing Time‐Dependent Emission: Synthesis, Computational Study, and Application in Esterase Sensing",
+                "section": "FullText",
+                "doi": "10.1002/asia.70448",
+                "rrf_score": 0.01639344262295082,
+                "dense_score": 0.0,
+                "bm25_score": 11.858766314269605,
+                "rerank_score": 0.5915253758430481
+            },
+            {
+                "source_number": 3,
+                "chunk_id": "10.1111/php.13991_chunk_6",
+                "title": "Revealing the <scp>ESIPT</scp> process in benzoxazole fluorophores within polymeric matrices through theory and experiment",
+                "section": "FullText",
+                "doi": "10.1111/php.13991",
+                "rrf_score": 0.012345679012345678,
+                "dense_score": 0.6229474544525146,
+                "bm25_score": 4.885278594020107,
+                "rerank_score": 0.5745373368263245
+            },
+            {
+                "source_number": 4,
+                "chunk_id": "10.1002/asia.202300314_chunk_4",
+                "title": "Molecular Principles of the Excited‐State Intramolecular Thiol Proton Transfers in 3‐thiolflavone Derivatives",
+                "section": "FullText",
+                "doi": "10.1002/asia.202300314",
+                "rrf_score": 0.016129032258064516,
+                "dense_score": 0.6477915644645691,
+                "bm25_score": 1.3689375641556314,
+                "rerank_score": 0.528620183467865
+            },
+            {
+                "source_number": 5,
+                "chunk_id": "10.1002/chem.201003297_chunk_3",
+                "title": "Water‐ and Acid‐Mediated Excited‐State Intramolecular Proton Transfer and Decarboxylation Reactions of Ketoprofen in Water‐Rich and Acidic Aqueous Solutions",
+                "section": "FullText",
+                "doi": "10.1002/chem.201003297",
+                "rrf_score": 0.015873015873015872,
+                "dense_score": 0.6459301710128784,
+                "bm25_score": 4.655064347613186,
+                "rerank_score": 0.516120433807373
+            },
+            {
+                "source_number": 6,
+                "chunk_id": "10.1002/poc.3931_chunk_2",
+                "title": "Theoretical elaboration about the excited state dynamical behaviors for a novel fluorescent sensor",
+                "section": "FullText",
+                "doi": "10.1002/poc.3931",
+                "rrf_score": 0.015625,
+                "dense_score": 0.0,
+                "bm25_score": 7.660981577471877,
+                "rerank_score": 0.5129232406616211
+            },
+            {
+                "source_number": 7,
+                "chunk_id": "10.1002/ejoc.201801590_chunk_3",
+                "title": "Ethynyl‐Tolyl Extended 2‐(2′‐Hydroxyphenyl)benzoxazole Dyes: Solution and Solid‐state Excited‐State Intramolecular Proton Transfer (ESIPT) Emitters",
+                "section": "FullText",
+                "doi": "10.1002/ejoc.201801590",
+                "rrf_score": 0.012987012987012988,
+                "dense_score": 0.6242786645889282,
+                "bm25_score": 1.3112797227874766,
+                "rerank_score": 0.42964407801628113
+            },
+            {
+                "source_number": 8,
+                "chunk_id": "10.1002/asia.202401432_chunk_4",
+                "title": "Exploration of ESIPT in 4,6‐ <i>O</i> ‐Ethylidene‐ <i>N</i> ‐(2‐hydroxybenzylidene)‐β‐D‐glucopyranosylamine and Its Application in Selective Turn‐on Response Toward Lu(III) ion",
+                "section": "FullText",
+                "doi": "10.1002/asia.202401432",
+                "rrf_score": 0.015625,
+                "dense_score": 0.6377548575401306,
+                "bm25_score": 1.2132170992648714,
+                "rerank_score": 0.41047555208206177
+            }
+        ],
+        "usage": {
+            "completion_tokens": 510,
+            "prompt_tokens": 3320,
+            "total_tokens": 3830,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 3064
+        },
+        "elapsed_seconds": 12.729,
+        "created_at_utc": "2026-08-02T10:46:05.532572+00:00",
+        "output_file": "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json"
+    },
+    {
+        "query": "Explain ESIPT to a kid",
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "answer": "ESIPT stands for excited-state intramolecular proton transfer. It is a special trick some molecules can do when they are hit by light [1][2].\n\nImagine a molecule like a tiny seesaw with two parts: one part holds a proton (a tiny particle), and the other part can catch it [1][2]. When light shines on the molecule, the part holding the proton gets very excited and wants to let go, while the other part becomes very good at catching it [1][5]. So, the proton jumps from one side to the other [1][2].\n\nThis jump happens very fast, and it changes the molecule's shape [1][4]. Because of this change, the molecule gives off light of a different color than the light it took in [1][4]. This new light has a very big color shift, which can be as large as 6000 to 12000 cm^-1 [1][2]. This is why these molecules are useful for making glowing materials and sensors [3][7].",
+        "sources": [
+            {
+                "source_number": 1,
+                "chunk_id": "10.1002/poc.3821_chunk_5",
+                "title": "A theoretical study on the ESPT mechanism for a novel Bis‐HPBT fluorophore",
+                "section": "FullText",
+                "doi": "10.1002/poc.3821",
+                "rrf_score": 0.014084507042253521,
+                "dense_score": 0.5776764750480652,
+                "bm25_score": 1.118254522603163,
+                "rerank_score": 0.31701019406318665
+            },
+            {
+                "source_number": 2,
+                "chunk_id": "10.1111/php.13991_chunk_7",
+                "title": "Revealing the <scp>ESIPT</scp> process in benzoxazole fluorophores within polymeric matrices through theory and experiment",
+                "section": "FullText",
+                "doi": "10.1111/php.13991",
+                "rrf_score": 0.013333333333333334,
+                "dense_score": 0.5744724869728088,
+                "bm25_score": 1.0116897294413478,
+                "rerank_score": 0.2679263949394226
+            },
+            {
+                "source_number": 3,
+                "chunk_id": "10.1002/asia.202300314_chunk_4",
+                "title": "Molecular Principles of the Excited‐State Intramolecular Thiol Proton Transfers in 3‐thiolflavone Derivatives",
+                "section": "FullText",
+                "doi": "10.1002/asia.202300314",
+                "rrf_score": 0.015873015873015872,
+                "dense_score": 0.5936425924301147,
+                "bm25_score": 1.3689375641556314,
+                "rerank_score": 0.24158766865730286
+            },
+            {
+                "source_number": 4,
+                "chunk_id": "10.1002/ajoc.202000234_table_1",
+                "title": "A Near‐Infrared Emissive π‐Conjugated Polymer Consisting of an Excited‐State Intramolecular Proton Transfer Unit",
+                "section": "table",
+                "doi": "10.1002/ajoc.202000234",
+                "rrf_score": 0.012195121951219513,
+                "dense_score": 0.5681592226028442,
+                "bm25_score": 1.1358215196649792,
+                "rerank_score": 0.1953880935907364
+            },
+            {
+                "source_number": 5,
+                "chunk_id": "10.1002/chem.201003297_chunk_3",
+                "title": "Water‐ and Acid‐Mediated Excited‐State Intramolecular Proton Transfer and Decarboxylation Reactions of Ketoprofen in Water‐Rich and Acidic Aqueous Solutions",
+                "section": "FullText",
+                "doi": "10.1002/chem.201003297",
+                "rrf_score": 0.014705882352941176,
+                "dense_score": 0.5809810161590576,
+                "bm25_score": 1.2956131391006114,
+                "rerank_score": 0.16371341049671173
+            },
+            {
+                "source_number": 6,
+                "chunk_id": "10.1002/adom.201902027_chunk_5",
+                "title": "Hybridization of Triphenylamine and Salicylaldehyde: A Facile Strategy to Construct Aggregation‐Induced Emission Luminogens with Excited‐State Intramolecular Proton Transfer for Specific Lipid Droplets and Gram‐Positive Bacteria Imaging",
+                "section": "FullText",
+                "doi": "10.1002/adom.201902027",
+                "rrf_score": 0.011235955056179775,
+                "dense_score": 0.5635314583778381,
+                "bm25_score": 1.3027514694931672,
+                "rerank_score": 0.1584981232881546
+            },
+            {
+                "source_number": 7,
+                "chunk_id": "10.1002/asia.202401217_chunk_4",
+                "title": "Electronic Substitution Effect on ESIPT‐Driven pH and Amine Sensing: Exploring Mechanism",
+                "section": "FullText",
+                "doi": "10.1002/asia.202401217",
+                "rrf_score": 0.01639344262295082,
+                "dense_score": 0.6080319285392761,
+                "bm25_score": 1.2860234841146612,
+                "rerank_score": 0.1456194818019867
+            },
+            {
+                "source_number": 8,
+                "chunk_id": "10.1002/chem.202500639_chunk_5",
+                "title": "Proton Pachinko: Probing Excited‐State Intramolecular Proton Transfer of St. John's Wort‐Derived Fluorescent Photosensitizer Hypericin with Ultrafast Spectroscopy**",
+                "section": "FullText",
+                "doi": "10.1002/chem.202500639",
+                "rrf_score": 0.011627906976744186,
+                "dense_score": 0.5655648112297058,
+                "bm25_score": 0.8483875821183359,
+                "rerank_score": 0.14128540456295013
+            }
+        ],
+        "usage": {
+            "completion_tokens": 209,
+            "prompt_tokens": 4381,
+            "total_tokens": 4590,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 4125
+        },
+        "elapsed_seconds": 19.609,
+        "created_at_utc": "2026-08-02T10:48:53.806366+00:00",
+        "output_file": "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json"
+    },
+    {
+        "query": "CHANGE_LLM",
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "answer": "No relevant evidence was found in the indexed corpus.",
+        "sources": [],
+        "usage": null,
+        "elapsed_seconds": 6.162,
+        "created_at_utc": "2026-08-02T10:49:31.661954+00:00",
+        "output_file": "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json"
+    },
+    {
+        "query": "FILTER",
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "answer": "Based on the provided context, filter paper strips were used as substrates for detecting various analytes. In one study, P1-impregnated filter paper strips were exposed to saturated vapours of amines for 1 minute, and emission changes were observed for ammonia, hydrazine, TEA, PDA, BDA and EDA, but not for DETA, HDA, and histamine due to their lower vapour pressure [1]. In another study, filter paper strips coated with chemosensor MKG-12 were used for the detection of Al3+ ions, where only Al3+-containing strips displayed yellow fluorescence [2]. Additionally, P1-impregnated filter paper strips were used to detect seafood spoilage by observing fluorescence colour changes over a 24 h span, with P1 showing an observable change after 12 h [3]. The context also mentions a schematic illustration of detecting N2H4 vapor and pH value employing filter paper loaded with probe CASA [4].",
+        "sources": [
+            {
+                "source_number": 1,
+                "chunk_id": "10.1002/asia.202401217_chunk_25",
+                "title": "Electronic Substitution Effect on ESIPT‐Driven pH and Amine Sensing: Exploring Mechanism",
+                "section": "FullText",
+                "doi": "10.1002/asia.202401217",
+                "rrf_score": 0.015151515151515152,
+                "dense_score": 0.0,
+                "bm25_score": 7.6883248562143445,
+                "rerank_score": 0.10238894820213318
+            },
+            {
+                "source_number": 2,
+                "chunk_id": "10.1002/bio.70400_chunk_19",
+                "title": "Chromogenic ‘Naked Eye’ and ‘Turn‐On’ Fluorescent Sensor for Detection of Al <sup>3+</sup> Ion Based on Naphthalene Carbohydrazide: Mimicking Logic Gate Applications",
+                "section": "FullText",
+                "doi": "10.1002/bio.70400",
+                "rrf_score": 0.01639344262295082,
+                "dense_score": 0.0,
+                "bm25_score": 10.210057069488476,
+                "rerank_score": 0.09717146307229996
+            },
+            {
+                "source_number": 3,
+                "chunk_id": "10.1002/asia.202401217_chunk_27",
+                "title": "Electronic Substitution Effect on ESIPT‐Driven pH and Amine Sensing: Exploring Mechanism",
+                "section": "FullText",
+                "doi": "10.1002/asia.202401217",
+                "rrf_score": 0.014925373134328358,
+                "dense_score": 0.0,
+                "bm25_score": 6.618269639002668,
+                "rerank_score": 0.07128933817148209
+            },
+            {
+                "source_number": 4,
+                "chunk_id": "10.1002/bio.70571_figure_7",
+                "title": "Bifunctional Bile Acid‐Salicylaldehyde Based Fluorescent Probe for Excellent Detection of Hydrazine and pH, and Multiple Applications in Environmental Samples, Smartphone‐Assisted System, Paper Strips, and Living Cells",
+                "section": "figure",
+                "doi": "10.1002/bio.70571",
+                "rrf_score": 0.015873015873015872,
+                "dense_score": 0.0,
+                "bm25_score": 9.10585444230686,
+                "rerank_score": 0.05243693292140961
+            }
+        ],
+        "usage": {
+            "completion_tokens": 202,
+            "prompt_tokens": 1733,
+            "total_tokens": 1935,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 1477
+        },
+        "elapsed_seconds": 11.401,
+        "created_at_utc": "2026-08-02T10:50:26.279052+00:00",
+        "output_file": "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json"
+    }
+]

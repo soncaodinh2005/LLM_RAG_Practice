@@ -1,69 +1,103 @@
-# Environment variables and secrets
+# ========== ENVIRONMENT AND SECRETS ==========
+
 .env
 .env.*
 !.env.example
+*.key
+*.pem
 
-# Python virtual environments
-.venv/
-venv/
-env/
-ENV/
 
-# Python cache and compiled files
+# ========== PYTHON ==========
+
 __pycache__/
 *.py[cod]
 *$py.class
+*.pyd
+*.so
+.python-version
 
-# Test and analysis cache
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-
-# Build files
 build/
 dist/
 *.egg-info/
 .eggs/
+pip-wheel-metadata/
 
-# IDE and editor settings
+
+# ========== VIRTUAL ENVIRONMENTS ==========
+
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+
+# ========== PROJECT CACHE ==========
+
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+
+# ========== LITERATURE MINING OUTPUTS ==========
+
+data/literature_mining/raw/
+data/literature_mining/openalex_records*.json
+data/literature_mining/classified_records*.json
+data/literature_mining/full_records*.json
+
+# Keep the journal whitelist under version control
+!data/literature_mining/whitelist_journals.csv
+
+
+# ========== RAG OUTPUTS ==========
+
+data/rag/rag_ready_records*.json
+data/rag/chunks*.json
+data/rag/vector_store/
+
+
+# ========== GENERATED OUTPUTS AND LOGS ==========
+
+data/output/
+*.log
+*.out
+*.tmp
+*.temp
+
+
+# ========== MODEL AND ML CACHE ==========
+
+models/
+checkpoints/
+huggingface/
+transformers_cache/
+sentence_transformers/
+
+
+# ========== EDITORS ==========
+
 .vscode/
 .idea/
+*.code-workspace
 *.swp
 *.swo
+*~
 
-# macOS
+
+# ========== OPERATING SYSTEM ==========
+
 .DS_Store
 .AppleDouble
 .LSOverride
+Thumbs.db
+Desktop.ini
 
-# Logs
-*.log
-logs/
+# ========== LOCAL ARCHIVE ==========
 
-# Jupyter
-.ipynb_checkpoints/
-
-# Generated literature data
-data/literature_mining/openalex_records*.json
-data/literature_mining/openalex_records*.jsonl
-data/literature_mining/raw/
-data/literature_mining/processed/
-
-# Generated RAG data
-data/chunks*.json
-data/chunks*.jsonl
-data/embeddings/
-data/vector_store/
-data/vector_database/
-data/indexes/
-
-# Downloaded papers and full text
-data/pdfs/
-data/fulltext/
-
-# Temporary files
-tmp/
-temp/
-*.tmp
+trash/
