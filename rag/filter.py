@@ -36,6 +36,7 @@ with RAG_READY_RECORDS_PATH.open("w", encoding="utf-8") as file:
     )
     file.write("\n")
 
-print(f"Total records: {len(records)}")
-print(f"RAG-ready records: {len(ready_records)}")
-print(f"Saved to: {RAG_READY_RECORDS_PATH}")
+print(f"Records scanned    : {len(records)}")
+print(f"Records accepted   : {len(ready_records)}")
+print(f"Records rejected   : {len(records)-len(ready_records)}")
+print(f"Output file        : {RAG_READY_RECORDS_PATH}")
