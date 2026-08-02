@@ -15,7 +15,7 @@ from typing import List, Set
 
 from literature_mining.api_openalex import OpenAlexWorkRecord
 from literature_mining.config import CATEGORY, CLASSIFIED_PAPERS_PATH, PAPERS_PATH
-from literature_mining.utils import (normalize_doi, _get_available_output_path)
+from literature_mining.utils import (normalize_doi, _get_available_output_path, load_raw_records)
 
 
 def _contains_term(text: str, term: str) -> bool:
@@ -92,45 +92,6 @@ def classify_record(record: OpenAlexWorkRecord) -> None:
     else:
         record.category = "general"
 
-
-def load_raw_records(path: Path) -> List[OpenAlexWorkRecord]:
-    """
-    Read OpenAlex records from a JSON file.
-    """
-    with path.open("r", encoding="utf-8") as file:
-        data = json.load(file)
-
-    if not isinstance(data, list):
-        raise ValueError("The input JSON must contain a list of records.")
-
-    records: List[OpenAlexWorkRecord] = []
-    for item in data:
-        if not isinstance(item, dict):
-            continue
-
-        doi = normalize_doi(item.get("doi"))
-        if not doi:
-            continue
-
-        records.append(
-            OpenAlexWorkRecord(
-                openalex_id=item.get("openalex_id") or "",
-                doi=doi,
-                title=item.get("title") or "",
-                journal=item.get("journal") or "",
-                publisher=item.get("publisher"),
-                year=item.get("year"),
-                work_type=item.get("work_type"),
-                source_query=item.get("source_query") or "",
-                query_group=item.get("query_group") or "",
-                category=item.get("category") or "unclassified",
-                abstract=item.get("abstract"),
-                matched_terms=item.get("matched_terms") or {},
-            )
-        )
-
-    return records
-
 def classify_records(records: List[OpenAlexWorkRecord]) -> None:
     """
     Classify all OpenAlex work records in place.
@@ -169,8 +130,8 @@ def main() -> None:
     records = load_raw_records(Path(PAPERS_PATH))
     classify_records(records)
     saved_path = save_records(records, Path(CLASSIFIED_PAPERS_PATH))
-    print(f"Processed {len(records)} unique DOI records.")
-    print(f"Saved classified records to: {saved_path}")
+    print(f"Records classified : {len(records)}")
+    print(f"Output file        : {saved_path}")
 
 
 if __name__ == "__main__":
