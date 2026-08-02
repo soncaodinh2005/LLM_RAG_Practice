@@ -1,49 +1,56 @@
-"""
-Project structure:
-
-LLM_RAG/
-├── data/
-│   └── literature_mining/
-├── literature_mining/
-│   ├── __init__.py
-│   ├── .env
-│   ├── api_openalex.py
-│   ├── config.py
-│   ├── doi_discovery.py
-│   └── utils.py
-├── .gitignore
-└── requirements.txt
-"""
+from __future__ import annotations
 
 import os
-from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Set
+from typing import List
 
-from dotenv import load_dotenv
+from project_config import LITERATURE_DATA_DIR
 
-PACKAGE_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = PACKAGE_DIR.parent
-DATA_DIR = PROJECT_ROOT / "data" / "literature_mining"
-ENV_PATH = PACKAGE_DIR / ".env"
 
-load_dotenv(ENV_PATH)
+# ========== API KEYS ==========
 
-OPENALEX_API_KEY: str | None = os.getenv("OPENALEX_API_KEY")
+OPENALEX_API_KEY=os.getenv("OPENALEX_API_KEY")
+ELSEVIER_API_KEY=os.getenv("ELSEVIER_API_KEY")
+WILEY_TDM_TOKEN=os.getenv("WILEY_TDM_TOKEN")
 
-YEAR_START = 2000
-YEAR_END = 2026
-PER_PAGE = 50
-REQUEST_TIMEOUT = 30
-REQUEST_DELAY = 1.0
-HAS_ABSTRACT = True
-USER_AGENT = "Practice_RAG v0.1"
-ELSEVIER_API_KEY: str | None = os.getenv("ELSEVIER_API_KEY")
-WILEY_TDM_TOKEN: str | None = os.getenv("WILEY_TDM_TOKEN")
 
-PAPERS_PATH = DATA_DIR / "openalex_records.json"
-CLASSIFIED_PAPERS_PATH = DATA_DIR / "classified_records.json"
-FULL_RECORDS_PATH = DATA_DIR / "full_records.json"
-WHITELIST_JOURNALS_PATH = DATA_DIR / "whitelist_journals.csv"
+# ========== OPENALEX SETTINGS ==========
+
+YEAR_START=2000
+YEAR_END=2026
+PER_PAGE=50
+MAX_OPENALEX_PER_PAGE=100
+MAX_WORKS_PER_QUERY=300
+REQUEST_TIMEOUT=30
+REQUEST_DELAY=1.0
+HAS_ABSTRACT=True
+USER_AGENT="Practice_RAG v0.1"
+OPENALEX_MAILTO="csdinh@connect.ust.hk"
+
+
+# ========== DOWNLOAD SETTINGS ==========
+
+DOWNLOAD_REQUEST_INTERVAL=3.0
+DOWNLOAD_TIMEOUT=180.0
+WILEY_REQUEST_INTERVAL=10.5
+WILEY_MAX_RETRIES=3
+WILEY_RATE_LIMIT_COOLDOWN=600.0
+ASSET_VERSION=2
+
+
+# ========== DATA PATHS ==========
+
+RAW_DATA_DIR=LITERATURE_DATA_DIR/"raw"
+ASSET_DATA_DIR=RAW_DATA_DIR/"assets"
+PAPERS_PATH=LITERATURE_DATA_DIR/"openalex_records.json"
+CLASSIFIED_PAPERS_PATH=LITERATURE_DATA_DIR/"classified_records.json"
+FULL_RECORDS_PATH=LITERATURE_DATA_DIR/"full_records.json"
+WHITELIST_JOURNALS_PATH=LITERATURE_DATA_DIR/"whitelist_journals.csv"
+
+for path in (LITERATURE_DATA_DIR,RAW_DATA_DIR,ASSET_DATA_DIR):
+    path.mkdir(parents=True,exist_ok=True)
+
+
+# ========== GENERAL SEARCH QUERIES ==========
 
 SEARCH_QUERIES_GENERAL: List[str] = [
     # Level 1: direct ESIPT terminology
@@ -88,6 +95,9 @@ SEARCH_QUERIES_GENERAL: List[str] = [
     'ESIPT AND "ultrafast proton transfer"',
 ]
 
+
+
+# ========== SPECIFIC SEARCH QUERIES ==========
 
 SEARCH_QUERIES_SPECIFIC: List[str] = [
     # Level 1: explicitly theoretical or computational ESIPT studies
@@ -136,7 +146,7 @@ SEARCH_QUERIES_SPECIFIC: List[str] = [
     'ESIPT AND "keto excited state"',
     'ESIPT AND "enol and keto forms"',
     'ESIPT AND "normal and tautomer forms"',
-    'ESIPT AND "E* state" AND "K* state"',
+    'ESIPT AND ("excited enol" OR "enol excited state") AND ("excited keto" OR "keto excited state")',
     'ESIPT AND "calculated absorption spectrum"',
     'ESIPT AND "calculated emission spectrum"',
     'ESIPT AND "simulated absorption spectrum"',
@@ -187,6 +197,9 @@ SEARCH_QUERIES_SPECIFIC: List[str] = [
     'ESIPT AND "nonradiative decay pathway"',
     'ESIPT AND "competing photoisomerization"',
 ]
+
+
+# ========== CLASSIFICATION RULES ==========
 
 CATEGORY = {
     # Extended ESIPT terminology and equivalent descriptions
@@ -483,6 +496,9 @@ CATEGORY = {
         "photocatalyst",
     ],
 }
+
+
+# ========== DOWNLOAD CATEGORIES ==========
 
 DOWNLOAD_CATEGORIES: set[str] = {
     "experimental",
