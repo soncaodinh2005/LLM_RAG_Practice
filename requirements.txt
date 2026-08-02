@@ -1,13 +1,24 @@
-requests>=2.31.0
-python-dotenv>=1.0.0
-tqdm>=4.66.0
+# LLM-RAG direct runtime dependencies
+# Supported project runtime: Python 3.10-3.13
 
-# PDF parsing
-PyMuPDF>=1.26.0
+# ========== HTTP, API AND ENVIRONMENT ==========
+requests>=2.32.0,<3.0.0
+curl-cffi>=0.7.0,<1.0.0
+python-dotenv>=1.0.1,<2.0.0
+tqdm>=4.66.0,<5.0.0
 
-# HTML/XML parsing
-beautifulsoup4>=4.13.0
-lxml>=5.3.0
+# ========== PDF AND XML PARSING ==========
+beautifulsoup4>=4.12.3,<5.0.0
+lxml>=5.3.0,<7.0.0
+PyMuPDF>=1.24.10,<2.0.0
 
-# Browser-impersonated HTTP requests for publisher downloads
-curl-cffi>=0.13.0
+# ========== TEXT CHUNKING ==========
+langchain-text-splitters>=0.3.8,<2.0.0
+
+# ========== EMBEDDING AND RETRIEVAL ==========
+numpy>=2.1.0,<3.0.0
+faiss-cpu>=1.9.0,<2.0.0
+sentence-transformers>=3.4.1,<6.0.0
+
+# ========== LLM CLIENT ==========
+openai>=1.68.0,<3.0.0
