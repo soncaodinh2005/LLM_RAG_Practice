@@ -1,0 +1,1992 @@
+
+========================================================================
+LLM-RAG PIPELINE
+========================================================================
+Run start : 2026-08-02T17:30:09
+Mode      : Start from classification
+Stages    : classification -> download -> filter -> chunking -> embedding
+Log file  : /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/terminal.out
+
+========================================================================
+CLASSIFICATION
+========================================================================
+[FAILED] | FileNotFoundError: [Errno 2] No such file or directory: '/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/openalex_records.json'
+Traceback (most recent call last):
+  File "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/pipeline.py", line 153, in run_stage
+    action()
+    ~~~~~~^^
+  File "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/pipeline.py", line 469, in <lambda>
+    lambda:runpy.run_module("literature_mining.corpus_builder",run_name="__main__"),
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 229, in run_module
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/literature_mining/corpus_builder.py", line 138, in <module>
+    main()
+    ~~~~^^
+  File "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/literature_mining/corpus_builder.py", line 130, in main
+    records = load_raw_records(Path(PAPERS_PATH))
+  File "/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/literature_mining/utils.py", line 75, in load_raw_records
+    with path.open("r", encoding="utf-8") as file:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/openalex_records.json'
+
+========================================================================
+PIPELINE FAILED
+========================================================================
+[FAILED]
+Run end   : 2026-08-02T17:30:09
+Log file  : /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/terminal.out
+
+========================================================================
+LLM-RAG PIPELINE
+========================================================================
+Run start : 2026-08-02T17:32:20
+Mode      : Start from classification
+Stages    : classification -> download -> filter -> chunking -> embedding
+Log file  : /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/terminal.out
+
+========================================================================
+CLASSIFICATION
+========================================================================
+Records classified : 414
+Output file        : /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/classified_records.json
+[SUCCESS]
+
+========================================================================
+DOWNLOAD / PARSE / ASSETS
+========================================================================
+2026-08-02 17:32:21,990 | INFO | literature_mining.publisher_tdm | Initialized PublisherTDMDownloader with curl_cffi profile: chrome120
+[1/414] DOI=10.1002/adom.202001952 | category=general
+2026-08-02 17:32:25,132 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.202001952 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202001952.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202001952.pdf
+[2/414] DOI=10.1002/adom.201700027 | category=general
+2026-08-02 17:32:36,555 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.201700027 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201700027.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201700027.pdf
+[3/414] DOI=10.1002/adom.201801349 | category=experimental
+2026-08-02 17:32:45,559 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.201801349 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201801349.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201801349.pdf
+[4/414] DOI=10.1002/adom.201902027 | category=experimental
+2026-08-02 17:32:56,134 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.201902027 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201902027.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201902027.pdf
+[5/414] DOI=10.1002/adom.202170097 | category=general
+2026-08-02 17:33:06,427 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.202170097 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202170097.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202170097.pdf
+[6/414] DOI=10.1002/adom.201700353 | category=both
+2026-08-02 17:33:16,034 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.201700353 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201700353.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201700353.pdf
+[7/414] DOI=10.1002/adom.202101774 | category=experimental
+2026-08-02 17:33:27,438 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.202101774 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202101774.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202101774.pdf
+[8/414] DOI=10.1002/adom.202400733 | category=general
+2026-08-02 17:33:37,552 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.202400733 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202400733.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202400733.pdf
+[9/414] DOI=10.1002/adom.202303025 | category=computational
+2026-08-02 17:33:47,888 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.202303025 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202303025.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202303025.pdf
+[10/414] DOI=10.1002/adom.202401684 | category=experimental
+2026-08-02 17:33:58,740 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.202401684 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202401684.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202401684.pdf
+[11/414] DOI=10.1002/adom.202400840 | category=both
+2026-08-02 17:34:10,976 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.202400840 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202400840.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202400840.pdf
+[12/414] DOI=10.1002/adom.202100832 | category=computational
+2026-08-02 17:34:20,072 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.202100832 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202100832.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202100832.pdf
+[13/414] DOI=10.1002/adom.201500699 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[14/414] DOI=10.1002/adom.202501238 | category=general
+2026-08-02 17:34:29,973 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.202501238 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202501238.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202501238.pdf
+[15/414] DOI=10.1002/adom.201902158 | category=computational
+2026-08-02 17:34:40,306 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.201902158 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201902158.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201902158.pdf
+[16/414] DOI=10.1002/adom.202300336 | category=both
+2026-08-02 17:34:51,673 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.202300336 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202300336.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202300336.pdf
+[17/414] DOI=10.1002/adom.201970008 | category=experimental
+2026-08-02 17:35:01,516 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.201970008 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201970008.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201970008.pdf
+[18/414] DOI=10.1002/adom.202300966 | category=experimental
+2026-08-02 17:35:13,335 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.202300966 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202300966.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202300966.pdf
+[19/414] DOI=10.1002/adom.202200134 | category=experimental
+2026-08-02 17:35:23,601 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.202200134 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202200134.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202200134.pdf
+[20/414] DOI=10.1002/adom.202200270 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[21/414] DOI=10.1002/adom.202070056 | category=experimental
+2026-08-02 17:35:33,293 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.202070056 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202070056.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202070056.pdf
+[22/414] DOI=10.1002/adom.202400892 | category=both
+2026-08-02 17:35:43,921 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.202400892 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202400892.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202400892.pdf
+[23/414] DOI=10.1002/adom.202403073 | category=general
+2026-08-02 17:35:55,855 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.202403073 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202403073.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202403073.pdf
+[24/414] DOI=10.1002/adom.202102394 | category=both
+2026-08-02 17:36:04,615 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.202102394 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202102394.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202102394.pdf
+[25/414] DOI=10.1002/adom.202503663 | category=experimental
+2026-08-02 17:36:15,267 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.202503663 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202503663.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202503663.pdf
+[26/414] DOI=10.1002/adom.202000855 | category=experimental
+2026-08-02 17:36:25,065 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adom.202000855 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202000855.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202000855.pdf
+[27/414] DOI=10.1002/adom.202100411 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[28/414] DOI=10.1002/adom.202302218 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[29/414] DOI=10.1002/adom.202500570 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[30/414] DOI=10.1002/adom.202503617 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[31/414] DOI=10.1002/adom.202500467 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[32/414] DOI=10.1002/adom.202503054 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[33/414] DOI=10.1002/adfm.201706196 | category=experimental
+2026-08-02 17:36:37,335 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adfm.201706196 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adfm.201706196.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adfm.201706196.pdf
+[34/414] DOI=10.1002/adfm.200700827 | category=experimental
+2026-08-02 17:36:46,025 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adfm.200700827 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adfm.200700827.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adfm.200700827.pdf
+[35/414] DOI=10.1002/adfm.202201256 | category=experimental
+2026-08-02 17:36:58,077 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adfm.202201256 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adfm.202201256.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adfm.202201256.pdf
+[36/414] DOI=10.1002/adfm.202204129 | category=experimental
+2026-08-02 17:37:09,269 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adfm.202204129 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adfm.202204129.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adfm.202204129.pdf
+[37/414] DOI=10.1002/adfm.201001779 | category=experimental
+2026-08-02 17:37:19,149 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adfm.201001779 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adfm.201001779.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adfm.201001779.pdf
+[38/414] DOI=10.1002/adfm.200801122 | category=experimental
+2026-08-02 17:37:28,520 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adfm.200801122 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adfm.200801122.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adfm.200801122.pdf
+[39/414] DOI=10.1002/adfm.201870068 | category=experimental
+2026-08-02 17:37:44,978 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adfm.201870068 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adfm.201870068.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adfm.201870068.pdf
+[40/414] DOI=10.1002/adfm.v28.11 | category=experimental
+2026-08-02 17:37:48,615 | WARNING | literature_mining.publisher_tdm | Wiley TDM returned 302 for http://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2Fadfm.v28.11
+  -> DOWNLOAD FAILED | Downloader did not return a full-text path.
+[41/414] DOI=10.1002/adfm.202522069 | category=general
+2026-08-02 17:38:00,746 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adfm.202522069 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adfm.202522069.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adfm.202522069.pdf
+[42/414] DOI=10.1002/adfm.202531973 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[43/414] DOI=10.1002/adfm.200304413 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[44/414] DOI=10.1002/adfm.201190006 | category=experimental
+2026-08-02 17:38:10,444 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adfm.201190006 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adfm.201190006.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adfm.201190006.pdf
+[45/414] DOI=10.1002/adfm.202305527 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[46/414] DOI=10.1002/adfm.202504033 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[47/414] DOI=10.1002/adfm.202515602 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[48/414] DOI=10.1002/adfm.202506356 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[49/414] DOI=10.1002/adfm.202528952 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[50/414] DOI=10.1002/adfm.202304507 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[51/414] DOI=10.1002/adfm.202209406 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[52/414] DOI=10.1002/adma.201102046 | category=computational
+2026-08-02 17:38:11,996 | INFO | literature_mining.publisher_tdm | Downloading PDF via Crossref TDM for 10.1002/adma.201102046 -> https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2Fadma.201102046
+2026-08-02 17:38:12,732 | WARNING | literature_mining.publisher_tdm | GET https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2Fadma.201102046 failed: 400
+  -> DOWNLOAD FAILED | Downloader did not return a full-text path.
+[53/414] DOI=10.1002/adma.200401739 | category=general
+2026-08-02 17:38:16,712 | INFO | literature_mining.publisher_tdm | Downloading PDF via Crossref TDM for 10.1002/adma.200401739 -> https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2Fadma.200401739
+2026-08-02 17:38:16,945 | WARNING | literature_mining.publisher_tdm | GET https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2Fadma.200401739 failed: 400
+  -> DOWNLOAD FAILED | Downloader did not return a full-text path.
+[54/414] DOI=10.1002/adma.202413529 | category=both
+2026-08-02 17:38:21,431 | INFO | literature_mining.publisher_tdm | Downloading PDF via Crossref TDM for 10.1002/adma.202413529 -> https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adma.202413529
+2026-08-02 17:38:21,502 | WARNING | literature_mining.publisher_tdm | GET https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adma.202413529 blocked with 403; cooling down and retrying once...
+2026-08-02 17:38:28,028 | WARNING | literature_mining.publisher_tdm | GET https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adma.202413529 failed: 403
+  -> DOWNLOAD FAILED | Downloader did not return a full-text path.
+[55/414] DOI=10.1002/adma.202005249 | category=both
+2026-08-02 17:38:34,770 | INFO | literature_mining.publisher_tdm | Downloading PDF via Crossref TDM for 10.1002/adma.202005249 -> https://onlinelibrary.wiley.com/doi/pdf/10.1002/adma.202005249
+2026-08-02 17:38:34,835 | WARNING | literature_mining.publisher_tdm | GET https://onlinelibrary.wiley.com/doi/pdf/10.1002/adma.202005249 blocked with 403; cooling down and retrying once...
+2026-08-02 17:38:41,901 | WARNING | literature_mining.publisher_tdm | GET https://onlinelibrary.wiley.com/doi/pdf/10.1002/adma.202005249 failed: 403
+  -> DOWNLOAD FAILED | Downloader did not return a full-text path.
+[56/414] DOI=10.1002/adma.202502129 | category=experimental
+2026-08-02 17:38:48,698 | INFO | literature_mining.publisher_tdm | Downloading PDF via Crossref TDM for 10.1002/adma.202502129 -> https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adma.202502129
+2026-08-02 17:38:48,713 | WARNING | literature_mining.publisher_tdm | GET https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adma.202502129 blocked with 403; cooling down and retrying once...
+2026-08-02 17:38:55,811 | WARNING | literature_mining.publisher_tdm | GET https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adma.202502129 failed: 403
+  -> DOWNLOAD FAILED | Downloader did not return a full-text path.
+[57/414] DOI=10.1002/adma.202008071 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[58/414] DOI=10.1002/adma.200701601 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[59/414] DOI=10.1002/adma.201903882 | category=noise_field
+  -> SKIPPED | Category 'noise_field' is not included in DOWNLOAD_CATEGORIES.
+[60/414] DOI=10.1002/adma.202523640 | category=both
+2026-08-02 17:39:02,553 | INFO | literature_mining.publisher_tdm | Downloading PDF via Crossref TDM for 10.1002/adma.202523640 -> https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adma.202523640
+2026-08-02 17:39:02,567 | WARNING | literature_mining.publisher_tdm | GET https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adma.202523640 blocked with 403; cooling down and retrying once...
+2026-08-02 17:39:07,777 | WARNING | literature_mining.publisher_tdm | GET https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adma.202523640 failed: 403
+  -> DOWNLOAD FAILED | Downloader did not return a full-text path.
+[61/414] DOI=10.1002/adma.202306617 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[62/414] DOI=10.1002/adma.201003088 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[63/414] DOI=10.1002/advs.202502784 | category=experimental
+2026-08-02 17:39:16,258 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/advs.202502784 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_advs.202502784.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_advs.202502784.pdf
+[64/414] DOI=10.1002/advs.202405596 | category=general
+2026-08-02 17:39:26,155 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/advs.202405596 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_advs.202405596.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_advs.202405596.pdf
+[65/414] DOI=10.1002/advs.202002991 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[66/414] DOI=10.1002/advs.202307078 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[67/414] DOI=10.1002/advs.202400361 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[68/414] DOI=10.1002/advs.202411345 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[69/414] DOI=10.1002/advs.202515054 | category=computational
+2026-08-02 17:39:39,380 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/advs.202515054 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_advs.202515054.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_advs.202515054.pdf
+[70/414] DOI=10.1002/advs.202404866 | category=noise_field
+  -> SKIPPED | Category 'noise_field' is not included in DOWNLOAD_CATEGORIES.
+[71/414] DOI=10.1002/advs.202515604 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[72/414] DOI=10.1002/advs.202518931 | category=noise_field
+  -> SKIPPED | Category 'noise_field' is not included in DOWNLOAD_CATEGORIES.
+[73/414] DOI=10.1002/adpr.202100141 | category=both
+2026-08-02 17:39:47,161 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/adpr.202100141 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adpr.202100141.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adpr.202100141.pdf
+[74/414] DOI=10.1002/adpr.202000144 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[75/414] DOI=10.1002/cptc.201800066 | category=experimental
+2026-08-02 17:39:58,738 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cptc.201800066 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cptc.201800066.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cptc.201800066.pdf
+[76/414] DOI=10.1002/cptc.202300017 | category=computational
+2026-08-02 17:40:08,276 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cptc.202300017 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cptc.202300017.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cptc.202300017.pdf
+[77/414] DOI=10.1002/cptc.202000134 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[78/414] DOI=10.1002/cptc.202500262 | category=both
+2026-08-02 17:40:19,449 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cptc.202500262 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cptc.202500262.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cptc.202500262.pdf
+[79/414] DOI=10.1002/cptc.202400079 | category=both
+2026-08-02 17:40:29,018 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cptc.202400079 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cptc.202400079.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cptc.202400079.pdf
+[80/414] DOI=10.1002/cptc.202300115 | category=computational
+2026-08-02 17:40:39,476 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cptc.202300115 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cptc.202300115.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cptc.202300115.pdf
+[81/414] DOI=10.1002/cptc.202500137 | category=both
+2026-08-02 17:40:50,936 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cptc.202500137 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cptc.202500137.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cptc.202500137.pdf
+[82/414] DOI=10.1002/cptc.202600012 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[83/414] DOI=10.1002/cptc.202500374 | category=both
+2026-08-02 17:41:01,438 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cptc.202500374 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cptc.202500374.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cptc.202500374.pdf
+[84/414] DOI=10.1002/cptc.70099 | category=experimental
+2026-08-02 17:41:13,525 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cptc.70099 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cptc.70099.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cptc.70099.pdf
+[85/414] DOI=10.1002/cptc.v10.1 | category=experimental
+2026-08-02 17:41:20,924 | WARNING | literature_mining.publisher_tdm | Wiley TDM returned 302 for http://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2Fcptc.v10.1
+  -> DOWNLOAD FAILED | Downloader did not return a full-text path.
+[86/414] DOI=10.1002/cptc.202500002 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[87/414] DOI=10.1002/cptc.202200262 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[88/414] DOI=10.1002/cptc.202400392 | category=noise_field
+  -> SKIPPED | Category 'noise_field' is not included in DOWNLOAD_CATEGORIES.
+[89/414] DOI=10.1002/cptc.202000248 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[90/414] DOI=10.1002/cptc.202400157 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[91/414] DOI=10.1002/cptc.202400078 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[92/414] DOI=10.1002/cptc.202300147 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[93/414] DOI=10.1002/cptc.202300324 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[94/414] DOI=10.1002/cptc.201700052 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[95/414] DOI=10.1002/cptc.70176 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[96/414] DOI=10.1002/cptc.70227 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[97/414] DOI=10.1002/cptc.202400400 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[98/414] DOI=10.1002/cptc.202500256 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[99/414] DOI=10.1002/cptc.201700228 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[100/414] DOI=10.1002/cphc.201301205 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[101/414] DOI=10.1002/cphc.200900032 | category=both
+2026-08-02 17:41:32,137 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.200900032 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.200900032.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.200900032.pdf
+[102/414] DOI=10.1002/cphc.201600386 | category=both
+2026-08-02 17:41:42,650 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.201600386 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201600386.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201600386.pdf
+[103/414] DOI=10.1002/cphc.201402703 | category=general
+2026-08-02 17:41:53,671 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.201402703 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201402703.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201402703.pdf
+[104/414] DOI=10.1002/cphc.201600472 | category=experimental
+2026-08-02 17:42:04,825 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.201600472 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201600472.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201600472.pdf
+[105/414] DOI=10.1002/cphc.201000457 | category=computational
+2026-08-02 17:42:14,065 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.201000457 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201000457.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201000457.pdf
+[106/414] DOI=10.1002/cphc.202400069 | category=both
+2026-08-02 17:42:24,447 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.202400069 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.202400069.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.202400069.pdf
+[107/414] DOI=10.1002/cphc.200500363 | category=experimental
+2026-08-02 17:42:35,270 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.200500363 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.200500363.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.200500363.pdf
+[108/414] DOI=10.1002/cphc.201000257 | category=experimental
+2026-08-02 17:42:45,596 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.201000257 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201000257.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201000257.pdf
+[109/414] DOI=10.1002/cphc.201402743 | category=computational
+2026-08-02 17:42:56,593 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.201402743 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201402743.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201402743.pdf
+[110/414] DOI=10.1002/cphc.201800579 | category=experimental
+2026-08-02 17:43:08,304 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.201800579 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201800579.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201800579.pdf
+[111/414] DOI=10.1002/cphc.201500589 | category=both
+2026-08-02 17:43:17,672 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.201500589 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201500589.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201500589.pdf
+[112/414] DOI=10.1002/cphc.201200602 | category=general
+2026-08-02 17:43:27,861 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.201200602 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201200602.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201200602.pdf
+[113/414] DOI=10.1002/cphc.201800823 | category=both
+2026-08-02 17:43:39,022 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.201800823 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201800823.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201800823.pdf
+[114/414] DOI=10.1002/cphc.201100885 | category=both
+2026-08-02 17:43:48,808 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.201100885 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201100885.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201100885.pdf
+[115/414] DOI=10.1002/cphc.200900309 | category=computational
+2026-08-02 17:43:59,123 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.200900309 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.200900309.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.200900309.pdf
+[116/414] DOI=10.1002/cphc.202400543 | category=both
+2026-08-02 17:44:11,701 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.202400543 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.202400543.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.202400543.pdf
+[117/414] DOI=10.1002/cphc.201800599 | category=computational
+2026-08-02 17:44:21,649 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.201800599 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201800599.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201800599.pdf
+[118/414] DOI=10.1002/cphc.202500196 | category=computational
+2026-08-02 17:44:30,917 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.202500196 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.202500196.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.202500196.pdf
+[119/414] DOI=10.1002/cphc.201701136 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[120/414] DOI=10.1002/cphc.202500570 | category=experimental
+2026-08-02 17:44:42,101 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.202500570 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.202500570.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.202500570.pdf
+[121/414] DOI=10.1002/cphc.202500724 | category=both
+2026-08-02 17:44:51,634 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.202500724 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.202500724.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.202500724.pdf
+[122/414] DOI=10.1002/cphc.202400758 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[123/414] DOI=10.1002/cphc.202400250 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[124/414] DOI=10.1002/cphc.202400140 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[125/414] DOI=10.1002/cphc.200600017 | category=general
+2026-08-02 17:45:02,041 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.200600017 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.200600017.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.200600017.pdf
+[126/414] DOI=10.1002/cphc.201500744 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[127/414] DOI=10.1002/cphc.201500190 | category=computational
+2026-08-02 17:45:12,601 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/cphc.201500190 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201500190.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_cphc.201500190.pdf
+[128/414] DOI=10.1002/cphc.201590052 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[129/414] DOI=10.1002/chem.200305299 | category=experimental
+2026-08-02 17:45:24,315 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.200305299 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.200305299.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.200305299.pdf
+[130/414] DOI=10.1002/chem.201402717 | category=both
+2026-08-02 17:45:34,034 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201402717 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201402717.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201402717.pdf
+[131/414] DOI=10.1002/chem.201504944 | category=experimental
+2026-08-02 17:45:45,111 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201504944 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201504944.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201504944.pdf
+[132/414] DOI=10.1002/chem.201500244 | category=general
+2026-08-02 17:45:54,830 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201500244 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201500244.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201500244.pdf
+[133/414] DOI=10.1002/chem.201700299 | category=general
+2026-08-02 17:46:07,155 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201700299 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201700299.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201700299.pdf
+[134/414] DOI=10.1002/chem.201600355 | category=experimental
+2026-08-02 17:46:16,360 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201600355 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201600355.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201600355.pdf
+[135/414] DOI=10.1002/chem.200902615 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[136/414] DOI=10.1002/chem.201604315 | category=experimental
+2026-08-02 17:46:27,201 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201604315 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201604315.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201604315.pdf
+[137/414] DOI=10.1002/chem.201902673 | category=experimental
+2026-08-02 17:46:38,334 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201902673 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201902673.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201902673.pdf
+[138/414] DOI=10.1002/chem.201003297 | category=both
+2026-08-02 17:46:47,525 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201003297 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201003297.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201003297.pdf
+[139/414] DOI=10.1002/chem.200701803 | category=general
+2026-08-02 17:47:00,035 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.200701803 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.200701803.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.200701803.pdf
+[140/414] DOI=10.1002/chem.201201144 | category=both
+2026-08-02 17:47:08,992 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201201144 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201201144.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201201144.pdf
+[141/414] DOI=10.1002/chem.201602322 | category=both
+2026-08-02 17:47:21,190 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201602322 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201602322.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201602322.pdf
+[142/414] DOI=10.1002/chem.202201327 | category=general
+2026-08-02 17:47:29,665 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202201327 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202201327.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202201327.pdf
+[143/414] DOI=10.1002/chem.202103584 | category=experimental
+2026-08-02 17:47:39,689 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202103584 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202103584.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202103584.pdf
+[144/414] DOI=10.1002/chem.201904626 | category=computational
+2026-08-02 17:47:50,574 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201904626 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201904626.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201904626.pdf
+[145/414] DOI=10.1002/chem.202203652 | category=both
+2026-08-02 17:48:01,019 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202203652 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202203652.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202203652.pdf
+[146/414] DOI=10.1002/chem.201404669 | category=general
+2026-08-02 17:48:14,272 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201404669 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201404669.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201404669.pdf
+[147/414] DOI=10.1002/chem.200900390 | category=experimental
+2026-08-02 17:48:21,574 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.200900390 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.200900390.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.200900390.pdf
+[148/414] DOI=10.1002/chem.201802876 | category=general
+2026-08-02 17:48:32,803 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201802876 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201802876.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201802876.pdf
+[149/414] DOI=10.1002/chem.202004767 | category=both
+2026-08-02 17:48:43,529 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202004767 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202004767.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202004767.pdf
+[150/414] DOI=10.1002/chem.202404141 | category=experimental
+2026-08-02 17:48:53,766 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202404141 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202404141.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202404141.pdf
+[151/414] DOI=10.1002/chem.201505202 | category=general
+2026-08-02 17:49:05,835 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201505202 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201505202.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201505202.pdf
+[152/414] DOI=10.1002/chem.202400807 | category=both
+2026-08-02 17:49:14,583 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202400807 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202400807.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202400807.pdf
+[153/414] DOI=10.1002/chem.201101183 | category=experimental
+2026-08-02 17:49:24,693 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201101183 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201101183.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201101183.pdf
+[154/414] DOI=10.1002/chem.201605948 | category=general
+2026-08-02 17:49:36,792 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201605948 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201605948.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201605948.pdf
+[155/414] DOI=10.1002/chem.201602425 | category=experimental
+2026-08-02 17:49:44,603 | WARNING | literature_mining.publisher_tdm | Wiley TDM returned 500 for 10.1002/chem.201602425; retrying in 10.5 seconds
+2026-08-02 17:49:55,615 | WARNING | literature_mining.publisher_tdm | Wiley TDM returned 500 for 10.1002/chem.201602425; retrying in 21.0 seconds
+2026-08-02 17:50:20,289 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201602425 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201602425.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201602425.pdf
+[156/414] DOI=10.1002/chem.201606024 | category=general
+2026-08-02 17:50:29,855 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201606024 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201606024.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201606024.pdf
+[157/414] DOI=10.1002/chem.201802010 | category=experimental
+2026-08-02 17:50:39,574 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201802010 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201802010.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201802010.pdf
+[158/414] DOI=10.1002/chem.202302408 | category=both
+2026-08-02 17:50:50,580 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202302408 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202302408.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202302408.pdf
+[159/414] DOI=10.1002/chem.202103241 | category=both
+2026-08-02 17:51:02,489 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202103241 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202103241.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202103241.pdf
+[160/414] DOI=10.1002/chem.202203116 | category=both
+2026-08-02 17:51:10,772 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202203116 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202203116.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202203116.pdf
+[161/414] DOI=10.1002/chem.201803938 | category=both
+2026-08-02 17:51:21,863 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201803938 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201803938.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201803938.pdf
+[162/414] DOI=10.1002/chem.202203766 | category=both
+2026-08-02 17:51:33,856 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202203766 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202203766.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202203766.pdf
+[163/414] DOI=10.1002/chem.201402448 | category=both
+2026-08-02 17:51:43,112 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201402448 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201402448.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201402448.pdf
+[164/414] DOI=10.1002/chem.202005059 | category=both
+2026-08-02 17:51:55,762 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202005059 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202005059.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202005059.pdf
+[165/414] DOI=10.1002/chem.202100020 | category=both
+2026-08-02 17:52:04,197 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202100020 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202100020.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202100020.pdf
+[166/414] DOI=10.1002/chem.201705622 | category=experimental
+2026-08-02 17:52:13,920 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201705622 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201705622.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201705622.pdf
+[167/414] DOI=10.1002/chem.202501038 | category=both
+2026-08-02 17:52:25,416 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202501038 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202501038.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202501038.pdf
+[168/414] DOI=10.1002/chem.202005155 | category=both
+2026-08-02 17:52:34,679 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202005155 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202005155.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202005155.pdf
+[169/414] DOI=10.1002/chem.202500639 | category=both
+2026-08-02 17:52:47,090 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202500639 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202500639.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202500639.pdf
+[170/414] DOI=10.1002/chem.202201844 | category=both
+2026-08-02 17:52:56,121 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202201844 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202201844.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202201844.pdf
+[171/414] DOI=10.1002/chem.202404376 | category=both
+2026-08-02 17:53:06,646 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202404376 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202404376.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202404376.pdf
+[172/414] DOI=10.1002/chem.202401451 | category=experimental
+2026-08-02 17:53:17,897 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202401451 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202401451.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202401451.pdf
+[173/414] DOI=10.1002/chem.201900722 | category=experimental
+2026-08-02 17:53:29,338 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201900722 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201900722.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201900722.pdf
+[174/414] DOI=10.1002/chem.202501178 | category=both
+2026-08-02 17:53:37,987 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202501178 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202501178.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202501178.pdf
+[175/414] DOI=10.1002/chem.202500854 | category=noise_field
+  -> SKIPPED | Category 'noise_field' is not included in DOWNLOAD_CATEGORIES.
+[176/414] DOI=10.1002/chem.v24.40 | category=general
+2026-08-02 17:53:47,625 | WARNING | literature_mining.publisher_tdm | Wiley TDM returned 302 for http://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2Fchem.v24.40
+  -> DOWNLOAD FAILED | Downloader did not return a full-text path.
+[177/414] DOI=10.1002/chem.202503484 | category=experimental
+2026-08-02 17:54:00,231 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202503484 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202503484.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202503484.pdf
+[178/414] DOI=10.1002/chem.202502388 | category=experimental
+2026-08-02 17:54:09,503 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202502388 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202502388.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202502388.pdf
+[179/414] DOI=10.1002/chem.202582201 | category=experimental
+2026-08-02 17:54:20,031 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202582201 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202582201.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202582201.pdf
+[180/414] DOI=10.1002/chem.v31.22 | category=general
+2026-08-02 17:54:29,849 | WARNING | literature_mining.publisher_tdm | Wiley TDM returned 302 for http://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2Fchem.v31.22
+  -> DOWNLOAD FAILED | Downloader did not return a full-text path.
+[181/414] DOI=10.1002/chem.202202459 | category=computational
+2026-08-02 17:54:42,256 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202202459 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202202459.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202202459.pdf
+[182/414] DOI=10.1002/chem.201802836 | category=general
+2026-08-02 17:54:53,124 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201802836 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201802836.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201802836.pdf
+[183/414] DOI=10.1002/chem.201000154 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[184/414] DOI=10.1002/chem.202082561 | category=computational
+2026-08-02 17:55:01,859 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202082561 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202082561.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202082561.pdf
+[185/414] DOI=10.1002/chem.202203748 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[186/414] DOI=10.1002/chem.202202481 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[187/414] DOI=10.1002/chem.71407 | category=experimental
+2026-08-02 17:55:13,600 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.71407 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.71407.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.71407.pdf
+[188/414] DOI=10.1002/chem.202403500 | category=noise_field
+  -> SKIPPED | Category 'noise_field' is not included in DOWNLOAD_CATEGORIES.
+[189/414] DOI=10.1002/chem.202403256 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[190/414] DOI=10.1002/chem.202402448 | category=both
+2026-08-02 17:55:23,092 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202402448 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202402448.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202402448.pdf
+[191/414] DOI=10.1002/chem.202401851 | category=noise_field
+  -> SKIPPED | Category 'noise_field' is not included in DOWNLOAD_CATEGORIES.
+[192/414] DOI=10.1002/chem.202303509 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[193/414] DOI=10.1002/chem.202203585 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[194/414] DOI=10.1002/chem.202404263 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[195/414] DOI=10.1002/chem.202501387 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[196/414] DOI=10.1002/chem.202502289 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[197/414] DOI=10.1002/chem.202300519 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[198/414] DOI=10.1002/chem.202404462 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[199/414] DOI=10.1002/chem.202302178 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[200/414] DOI=10.1002/chem.202503421 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[201/414] DOI=10.1002/chem.202501742 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[202/414] DOI=10.1002/chem.202501434 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[203/414] DOI=10.1002/chem.201602953 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[204/414] DOI=10.1002/chem.202203399 | category=both
+2026-08-02 17:55:34,065 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202203399 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202203399.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202203399.pdf
+[205/414] DOI=10.1002/chem.202404404 | category=both
+2026-08-02 17:55:44,166 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202404404 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202404404.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202404404.pdf
+[206/414] DOI=10.1002/chem.201802837 | category=general
+2026-08-02 17:55:54,620 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.201802837 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201802837.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.201802837.pdf
+[207/414] DOI=10.1002/chem.202401733 | category=experimental
+2026-08-02 17:56:04,884 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/chem.202401733 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202401733.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_chem.202401733.pdf
+[208/414] DOI=10.1002/chem.201406110 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[209/414] DOI=10.1002/chem.201702458 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[210/414] DOI=10.1002/chem.202201062 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[211/414] DOI=10.1002/chem.201804283 | category=noise_field
+  -> SKIPPED | Category 'noise_field' is not included in DOWNLOAD_CATEGORIES.
+[212/414] DOI=10.1002/chem.201902619 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[213/414] DOI=10.1002/chem.202103262 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[214/414] DOI=10.1002/chem.202503393 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[215/414] DOI=10.1002/chem.71463 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[216/414] DOI=10.1002/chem.70738 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[217/414] DOI=10.1002/asia.201600330 | category=general
+2026-08-02 17:56:16,255 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.201600330 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201600330.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201600330.pdf
+[218/414] DOI=10.1002/asia.201800457 | category=both
+2026-08-02 17:56:26,101 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.201800457 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201800457.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201800457.pdf
+[219/414] DOI=10.1002/asia.201601340 | category=both
+2026-08-02 17:56:38,254 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.201601340 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201601340.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201601340.pdf
+[220/414] DOI=10.1002/asia.201800076 | category=general
+2026-08-02 17:56:46,899 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.201800076 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201800076.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201800076.pdf
+[221/414] DOI=10.1002/asia.201100832 | category=general
+2026-08-02 17:56:58,147 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.201100832 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201100832.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201100832.pdf
+[222/414] DOI=10.1002/asia.201200539 | category=experimental
+2026-08-02 17:57:08,626 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.201200539 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201200539.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201200539.pdf
+[223/414] DOI=10.1002/asia.201402779 | category=both
+2026-08-02 17:57:18,941 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.201402779 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201402779.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201402779.pdf
+[224/414] DOI=10.1002/asia.201402043 | category=experimental
+2026-08-02 17:57:28,818 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.201402043 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201402043.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201402043.pdf
+[225/414] DOI=10.1002/asia.201701057 | category=both
+2026-08-02 17:57:40,024 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.201701057 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201701057.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201701057.pdf
+[226/414] DOI=10.1002/asia.70285 | category=computational
+2026-08-02 17:57:51,047 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.70285 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.70285.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.70285.pdf
+[227/414] DOI=10.1002/asia.202200044 | category=computational
+2026-08-02 17:58:01,379 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.202200044 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202200044.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202200044.pdf
+[228/414] DOI=10.1002/asia.202000630 | category=experimental
+2026-08-02 17:58:11,120 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.202000630 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202000630.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202000630.pdf
+[229/414] DOI=10.1002/asia.202400293 | category=general
+2026-08-02 17:58:23,878 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.202400293 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202400293.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202400293.pdf
+[230/414] DOI=10.1002/asia.202200266 | category=both
+2026-08-02 17:58:33,265 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.202200266 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202200266.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202200266.pdf
+[231/414] DOI=10.1002/asia.202500777 | category=both
+2026-08-02 17:58:43,148 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.202500777 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202500777.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202500777.pdf
+[232/414] DOI=10.1002/asia.202300314 | category=computational
+2026-08-02 17:58:53,221 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.202300314 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202300314.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202300314.pdf
+[233/414] DOI=10.1002/asia.202401303 | category=both
+2026-08-02 17:59:06,925 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.202401303 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202401303.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202401303.pdf
+[234/414] DOI=10.1002/asia.202401326 | category=experimental
+2026-08-02 17:59:14,528 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.202401326 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202401326.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202401326.pdf
+[235/414] DOI=10.1002/asia.70843 | category=both
+2026-08-02 17:59:24,697 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.70843 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.70843.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.70843.pdf
+[236/414] DOI=10.1002/asia.70448 | category=both
+2026-08-02 17:59:34,961 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.70448 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.70448.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.70448.pdf
+[237/414] DOI=10.1002/asia.202401432 | category=both
+2026-08-02 17:59:46,960 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.202401432 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202401432.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202401432.pdf
+[238/414] DOI=10.1002/asia.202300048 | category=experimental
+2026-08-02 17:59:56,218 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.202300048 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202300048.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202300048.pdf
+[239/414] DOI=10.1002/asia.202400238 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[240/414] DOI=10.1002/asia.202500004 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[241/414] DOI=10.1002/asia.202401571 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[242/414] DOI=10.1002/asia.70497 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[243/414] DOI=10.1002/asia.202500919 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[244/414] DOI=10.1002/asia.70829 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[245/414] DOI=10.1002/asia.70745 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[246/414] DOI=10.1002/asia.201500114 | category=experimental
+2026-08-02 18:00:05,271 | WARNING | literature_mining.publisher_tdm | Wiley TDM returned 500 for 10.1002/asia.201500114; retrying in 10.5 seconds
+2026-08-02 18:00:18,059 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.201500114 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201500114.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201500114.pdf
+[247/414] DOI=10.1002/asia.202101219 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[248/414] DOI=10.1002/asia.201500280 | category=general
+2026-08-02 18:00:44,183 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.201500280 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201500280.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.201500280.pdf
+[249/414] DOI=10.1002/asia.202401676 | category=experimental
+2026-08-02 18:00:48,440 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.202401676 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202401676.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202401676.pdf
+[250/414] DOI=10.1002/asia.202401217 | category=experimental
+2026-08-02 18:00:58,862 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.202401217 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202401217.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202401217.pdf
+[251/414] DOI=10.1002/asia.70739 | category=experimental
+2026-08-02 18:01:06,612 | WARNING | literature_mining.publisher_tdm | Wiley TDM returned 500 for 10.1002/asia.70739; retrying in 10.5 seconds
+2026-08-02 18:01:19,460 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.70739 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.70739.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.70739.pdf
+[252/414] DOI=10.1002/asia.202400398 | category=experimental
+2026-08-02 18:01:30,029 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.202400398 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202400398.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202400398.pdf
+[253/414] DOI=10.1002/asia.202400678 | category=experimental
+2026-08-02 18:01:39,966 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.202400678 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202400678.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202400678.pdf
+[254/414] DOI=10.1002/asia.201700682 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[255/414] DOI=10.1002/asia.v21.12 | category=general
+2026-08-02 18:01:49,907 | WARNING | literature_mining.publisher_tdm | Wiley TDM returned 302 for http://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2Fasia.v21.12
+  -> DOWNLOAD FAILED | Downloader did not return a full-text path.
+[256/414] DOI=10.1002/asia.202500899 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[257/414] DOI=10.1002/asia.202401617 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[258/414] DOI=10.1002/asia.202500573 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[259/414] DOI=10.1002/asia.202500922 | category=experimental
+2026-08-02 18:02:03,277 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/asia.202500922 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202500922.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_asia.202500922.pdf
+[260/414] DOI=10.1002/ajoc.202400572 | category=review
+2026-08-02 18:02:12,278 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/ajoc.202400572 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ajoc.202400572.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ajoc.202400572.pdf
+[261/414] DOI=10.1002/ajoc.202000234 | category=computational
+2026-08-02 18:02:23,703 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/ajoc.202000234 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ajoc.202000234.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ajoc.202000234.pdf
+[262/414] DOI=10.1002/ajoc.201600159 | category=both
+2026-08-02 18:02:33,492 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/ajoc.201600159 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ajoc.201600159.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ajoc.201600159.pdf
+[263/414] DOI=10.1002/ajoc.201300227 | category=both
+2026-08-02 18:02:43,586 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/ajoc.201300227 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ajoc.201300227.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ajoc.201300227.pdf
+[264/414] DOI=10.1002/ajoc.201700626 | category=both
+2026-08-02 18:02:54,503 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/ajoc.201700626 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ajoc.201700626.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ajoc.201700626.pdf
+[265/414] DOI=10.1002/ajoc.201700179 | category=both
+2026-08-02 18:03:04,815 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/ajoc.201700179 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ajoc.201700179.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ajoc.201700179.pdf
+[266/414] DOI=10.1002/ajoc.202500434 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[267/414] DOI=10.1002/ajoc.202400385 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[268/414] DOI=10.1002/ajoc.201600275 | category=computational
+2026-08-02 18:03:14,405 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/ajoc.201600275 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ajoc.201600275.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ajoc.201600275.pdf
+[269/414] DOI=10.1002/ajoc.v5.7 | category=computational
+2026-08-02 18:03:25,006 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/ajoc.v5.7 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ajoc.v5.7.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ajoc.v5.7.pdf
+[270/414] DOI=10.1002/ajoc.202500082 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[271/414] DOI=10.1002/ejoc.201801590 | category=both
+2026-08-02 18:03:36,138 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/ejoc.201801590 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ejoc.201801590.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ejoc.201801590.pdf
+[272/414] DOI=10.1002/ejoc.201300616 | category=experimental
+2026-08-02 18:03:46,549 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/ejoc.201300616 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ejoc.201300616.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ejoc.201300616.pdf
+[273/414] DOI=10.1002/ejoc.201800535 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[274/414] DOI=10.1002/ejoc.202101173 | category=both
+2026-08-02 18:03:59,297 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/ejoc.202101173 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ejoc.202101173.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ejoc.202101173.pdf
+[275/414] DOI=10.1002/ejoc.202100650 | category=experimental
+2026-08-02 18:04:07,385 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/ejoc.202100650 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ejoc.202100650.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ejoc.202100650.pdf
+[276/414] DOI=10.1002/ejoc.201500047 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[277/414] DOI=10.1002/ejoc.202200661 | category=both
+2026-08-02 18:04:17,985 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/ejoc.202200661 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ejoc.202200661.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ejoc.202200661.pdf
+[278/414] DOI=10.1002/ejoc.202500630 | category=both
+2026-08-02 18:04:29,554 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/ejoc.202500630 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ejoc.202500630.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_ejoc.202500630.pdf
+[279/414] DOI=10.1002/ejoc.70622 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[280/414] DOI=10.1002/ejoc.201901190 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[281/414] DOI=10.1002/ejoc.202401471 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[282/414] DOI=10.1002/ejoc.202300833 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[283/414] DOI=10.1002/ejoc.70542 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[284/414] DOI=10.1002/ejoc.202500363 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[285/414] DOI=10.1002/ejoc.202401250 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[286/414] DOI=10.1002/1099-1395(200005)13:5<253::aid-poc238>3.0.co;2-d | category=both
+2026-08-02 18:04:38,243 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/1099-1395(200005)13:5<253::aid-poc238>3.0.co;2-d -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_1099-1395(200005)13_5<253__aid-poc238>3.0.co;2-d.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_1099-1395(200005)13_5<253__aid-poc238>3.0.co;2-d.pdf
+[287/414] DOI=10.1002/poc.3684 | category=both
+2026-08-02 18:04:48,958 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3684 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3684.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3684.pdf
+[288/414] DOI=10.1002/poc.3455 | category=both
+2026-08-02 18:04:59,646 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3455 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3455.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3455.pdf
+[289/414] DOI=10.1002/poc.3901 | category=both
+2026-08-02 18:05:10,615 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3901 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3901.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3901.pdf
+[290/414] DOI=10.1002/poc.4257 | category=computational
+2026-08-02 18:05:21,498 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4257 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4257.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4257.pdf
+[291/414] DOI=10.1002/poc.1489 | category=experimental
+2026-08-02 18:05:30,853 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.1489 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.1489.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.1489.pdf
+[292/414] DOI=10.1002/poc.4328 | category=computational
+2026-08-02 18:05:42,909 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4328 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4328.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4328.pdf
+[293/414] DOI=10.1002/poc.3857 | category=computational
+2026-08-02 18:05:52,467 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3857 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3857.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3857.pdf
+[294/414] DOI=10.1002/poc.70018 | category=both
+2026-08-02 18:06:04,138 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.70018 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.70018.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.70018.pdf
+[295/414] DOI=10.1002/poc.4402 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[296/414] DOI=10.1002/poc.4476 | category=both
+2026-08-02 18:06:13,858 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4476 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4476.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4476.pdf
+[297/414] DOI=10.1002/poc.4216 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[298/414] DOI=10.1002/poc.4109 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[299/414] DOI=10.1002/poc.4474 | category=both
+2026-08-02 18:06:23,370 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4474 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4474.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4474.pdf
+[300/414] DOI=10.1002/poc.4512 | category=computational
+2026-08-02 18:06:34,559 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4512 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4512.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4512.pdf
+[301/414] DOI=10.1002/poc.3989 | category=both
+2026-08-02 18:06:45,494 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3989 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3989.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3989.pdf
+[302/414] DOI=10.1002/poc.3756 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[303/414] DOI=10.1002/poc.4168 | category=general
+2026-08-02 18:06:56,203 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4168 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4168.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4168.pdf
+[304/414] DOI=10.1002/poc.3856 | category=both
+2026-08-02 18:07:05,784 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3856 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3856.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3856.pdf
+[305/414] DOI=10.1002/poc.3729 | category=both
+2026-08-02 18:07:16,934 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3729 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3729.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3729.pdf
+[306/414] DOI=10.1002/poc.4341 | category=computational
+2026-08-02 18:07:27,534 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4341 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4341.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4341.pdf
+[307/414] DOI=10.1002/poc.3513 | category=both
+2026-08-02 18:07:38,375 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3513 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3513.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3513.pdf
+[308/414] DOI=10.1002/poc.4559 | category=general
+2026-08-02 18:07:49,576 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4559 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4559.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4559.pdf
+[309/414] DOI=10.1002/poc.4002 | category=both
+2026-08-02 18:07:59,338 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4002 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4002.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4002.pdf
+[310/414] DOI=10.1002/poc.3821 | category=both
+2026-08-02 18:08:09,329 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3821 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3821.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3821.pdf
+[311/414] DOI=10.1002/poc.4195 | category=both
+2026-08-02 18:08:22,506 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4195 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4195.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4195.pdf
+[312/414] DOI=10.1002/poc.4003 | category=both
+2026-08-02 18:08:30,166 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4003 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4003.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4003.pdf
+[313/414] DOI=10.1002/poc.70008 | category=both
+2026-08-02 18:08:41,165 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.70008 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.70008.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.70008.pdf
+[314/414] DOI=10.1002/poc.3903 | category=both
+2026-08-02 18:08:51,025 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3903 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3903.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3903.pdf
+[315/414] DOI=10.1002/poc.4510 | category=both
+2026-08-02 18:09:01,674 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4510 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4510.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4510.pdf
+[316/414] DOI=10.1002/poc.4324 | category=both
+2026-08-02 18:09:11,853 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4324 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4324.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4324.pdf
+[317/414] DOI=10.1002/poc.4320 | category=computational
+2026-08-02 18:09:23,465 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4320 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4320.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4320.pdf
+[318/414] DOI=10.1002/poc.4033 | category=computational
+2026-08-02 18:09:35,435 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4033 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4033.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4033.pdf
+[319/414] DOI=10.1002/poc.4680 | category=computational
+2026-08-02 18:09:42,876 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4680 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4680.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4680.pdf
+[320/414] DOI=10.1002/poc.3832 | category=computational
+2026-08-02 18:09:52,378 | WARNING | literature_mining.publisher_tdm | Wiley TDM returned 500 for 10.1002/poc.3832; retrying in 10.5 seconds
+2026-08-02 18:10:03,485 | WARNING | literature_mining.publisher_tdm | Wiley TDM returned 500 for 10.1002/poc.3832; retrying in 21.0 seconds
+2026-08-02 18:10:26,584 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3832 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3832.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3832.pdf
+[321/414] DOI=10.1002/poc.4075 | category=computational
+2026-08-02 18:10:36,700 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4075 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4075.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4075.pdf
+[322/414] DOI=10.1002/poc.4020 | category=both
+2026-08-02 18:10:49,634 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4020 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4020.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4020.pdf
+[323/414] DOI=10.1002/poc.3868 | category=computational
+2026-08-02 18:10:58,771 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3868 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3868.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3868.pdf
+[324/414] DOI=10.1002/poc.3954 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[325/414] DOI=10.1002/poc.4054 | category=both
+2026-08-02 18:11:09,258 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4054 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4054.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4054.pdf
+[326/414] DOI=10.1002/poc.3942 | category=both
+2026-08-02 18:11:19,412 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3942 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3942.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3942.pdf
+[327/414] DOI=10.1002/poc.4566 | category=computational
+2026-08-02 18:11:29,533 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4566 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4566.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4566.pdf
+[328/414] DOI=10.1002/poc.4010 | category=computational
+2026-08-02 18:11:39,630 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4010 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4010.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4010.pdf
+[329/414] DOI=10.1002/poc.4029 | category=both
+2026-08-02 18:11:50,849 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4029 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4029.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4029.pdf
+[330/414] DOI=10.1002/poc.3931 | category=both
+2026-08-02 18:12:01,169 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3931 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3931.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3931.pdf
+[331/414] DOI=10.1002/poc.3911 | category=both
+2026-08-02 18:12:11,452 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3911 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3911.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3911.pdf
+[332/414] DOI=10.1002/poc.4651 | category=both
+2026-08-02 18:12:22,676 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4651 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4651.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4651.pdf
+[333/414] DOI=10.1002/poc.3828 | category=computational
+2026-08-02 18:12:32,806 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3828 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3828.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3828.pdf
+[334/414] DOI=10.1002/poc.v31.10 | category=computational
+2026-08-02 18:12:42,105 | WARNING | literature_mining.publisher_tdm | Wiley TDM returned 302 for http://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2Fpoc.v31.10
+  -> DOWNLOAD FAILED | Downloader did not return a full-text path.
+[335/414] DOI=10.1002/poc.4678 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[336/414] DOI=10.1002/poc.4460 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[337/414] DOI=10.1002/poc.4516 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[338/414] DOI=10.1002/poc.4583 | category=computational
+2026-08-02 18:12:54,780 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4583 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4583.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4583.pdf
+[339/414] DOI=10.1002/poc.4440 | category=computational
+2026-08-02 18:13:04,967 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4440 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4440.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4440.pdf
+[340/414] DOI=10.1002/poc.4461 | category=both
+2026-08-02 18:13:15,615 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4461 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4461.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4461.pdf
+[341/414] DOI=10.1002/poc.4432 | category=computational
+2026-08-02 18:13:26,639 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4432 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4432.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4432.pdf
+[342/414] DOI=10.1002/poc.4116 | category=computational
+2026-08-02 18:13:38,050 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.4116 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4116.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.4116.pdf
+[343/414] DOI=10.1002/poc.3803 | category=both
+2026-08-02 18:13:45,685 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3803 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3803.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3803.pdf
+[344/414] DOI=10.1002/poc.3781 | category=both
+2026-08-02 18:13:56,809 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3781 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3781.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3781.pdf
+[345/414] DOI=10.1002/poc.70092 | category=computational
+2026-08-02 18:14:07,548 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.70092 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.70092.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.70092.pdf
+[346/414] DOI=10.1002/poc.3894 | category=computational
+2026-08-02 18:14:17,036 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.3894 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3894.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.3894.pdf
+[347/414] DOI=10.1002/poc.70072 | category=both
+2026-08-02 18:14:29,541 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/poc.70072 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.70072.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_poc.70072.pdf
+[348/414] DOI=10.1002/jcc.21592 | category=computational
+2026-08-02 18:14:39,509 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/jcc.21592 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_jcc.21592.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_jcc.21592.pdf
+[349/414] DOI=10.1002/jcc.24216 | category=both
+2026-08-02 18:14:49,330 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/jcc.24216 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_jcc.24216.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_jcc.24216.pdf
+[350/414] DOI=10.1002/jcc.26152 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[351/414] DOI=10.1002/jcc.26053 | category=both
+2026-08-02 18:15:00,147 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/jcc.26053 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_jcc.26053.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_jcc.26053.pdf
+[352/414] DOI=10.1002/jcc.70080 | category=computational
+2026-08-02 18:15:09,705 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/jcc.70080 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_jcc.70080.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_jcc.70080.pdf
+[353/414] DOI=10.1002/jcc.26213 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[354/414] DOI=10.1002/jcc.25916 | category=computational
+2026-08-02 18:15:21,376 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/jcc.25916 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_jcc.25916.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_jcc.25916.pdf
+[355/414] DOI=10.1002/jcc.24282 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[356/414] DOI=10.1002/jcc.26144 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[357/414] DOI=10.1002/jcc.27304 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[358/414] DOI=10.1002/jcc.25920 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[359/414] DOI=10.1002/jcc.70054 | category=computational
+2026-08-02 18:15:31,763 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/jcc.70054 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_jcc.70054.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_jcc.70054.pdf
+[360/414] DOI=10.1002/jcc.25452 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[361/414] DOI=10.1002/(sici)1096-987x(200003)21:4<257::aid-jcc2>3.0.co;2-f | category=computational
+2026-08-02 18:15:41,738 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/(sici)1096-987x(200003)21:4<257::aid-jcc2>3.0.co;2-f -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_(sici)1096-987x(200003)21_4<257__aid-jcc2>3.0.co;2-f.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_(sici)1096-987x(200003)21_4<257__aid-jcc2>3.0.co;2-f.pdf
+[362/414] DOI=10.1002/(sici)1096-987x(200003)21:4<257::aid-jcc2>3.3.co;2-6 | category=computational
+2026-08-02 18:15:50,814 | WARNING | literature_mining.publisher_tdm | Wiley TDM returned 404 for http://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2F%28sici%291096-987x%28200003%2921%3A4%3C257%3A%3Aaid-jcc2%3E3.3.co%3B2-6
+  -> DOWNLOAD FAILED | Downloader did not return a full-text path.
+[363/414] DOI=10.1111/j.1751-1097.2010.00797.x | category=both
+2026-08-02 18:16:02,332 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1111/j.1751-1097.2010.00797.x -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_j.1751-1097.2010.00797.x.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_j.1751-1097.2010.00797.x.pdf
+[364/414] DOI=10.1562/2004-03-07-ra-104.1 | category=general
+2026-08-02 18:16:11,941 | WARNING | literature_mining.publisher_tdm | Wiley TDM returned 404 for http://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1562%2F2004-03-07-ra-104.1
+  -> DOWNLOAD FAILED | Downloader did not return a full-text path.
+[365/414] DOI=10.1562/2004-03-07-ra-104 | category=general
+2026-08-02 18:16:22,515 | WARNING | literature_mining.publisher_tdm | Wiley TDM returned 404 for http://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1562%2F2004-03-07-ra-104
+  -> DOWNLOAD FAILED | Downloader did not return a full-text path.
+[366/414] DOI=10.1562/0031-8655(2000)0710405tiowot2.0.co2 | category=experimental
+2026-08-02 18:16:33,972 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1562/0031-8655(2000)0710405tiowot2.0.co2 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1562_0031-8655(2000)0710405tiowot2.0.co2.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1562_0031-8655(2000)0710405tiowot2.0.co2.pdf
+[367/414] DOI=10.1111/php.12411 | category=experimental
+2026-08-02 18:16:45,200 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1111/php.12411 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_php.12411.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_php.12411.pdf
+[368/414] DOI=10.1111/j.1751-1097.2004.tb00088.x | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[369/414] DOI=10.1111/php.13913 | category=computational
+2026-08-02 18:16:56,660 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1111/php.13913 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_php.13913.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_php.13913.pdf
+[370/414] DOI=10.1111/php.12407 | category=computational
+2026-08-02 18:17:05,876 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1111/php.12407 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_php.12407.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_php.12407.pdf
+[371/414] DOI=10.1111/php.13991 | category=both
+2026-08-02 18:17:15,821 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1111/php.13991 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_php.13991.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_php.13991.pdf
+[372/414] DOI=10.1111/php.12130 | category=both
+2026-08-02 18:17:26,593 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1111/php.12130 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_php.12130.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_php.12130.pdf
+[373/414] DOI=10.1111/php.12444 | category=both
+2026-08-02 18:17:37,440 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1111/php.12444 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_php.12444.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_php.12444.pdf
+[374/414] DOI=10.1111/php.12973 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[375/414] DOI=10.1111/php.12160 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[376/414] DOI=10.1111/php.13955 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[377/414] DOI=10.1111/j.1751-1097.2007.00191.x | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[378/414] DOI=10.1111/php.14096 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[379/414] DOI=10.1111/php.12768 | category=experimental
+2026-08-02 18:17:47,858 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1111/php.12768 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_php.12768.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_php.12768.pdf
+[380/414] DOI=10.1562/2006-08-08-ra-1000 | category=experimental
+2026-08-02 18:17:57,887 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1562/2006-08-08-ra-1000 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1562_2006-08-08-ra-1000.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1562_2006-08-08-ra-1000.pdf
+[381/414] DOI=10.1111/php.12393 | category=both
+2026-08-02 18:18:09,488 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1111/php.12393 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_php.12393.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_php.12393.pdf
+[382/414] DOI=10.1111/php.70114 | category=both
+2026-08-02 18:18:20,121 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1111/php.70114 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_php.70114.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_php.70114.pdf
+[383/414] DOI=10.1562/2004-03-13-rn-113.1 | category=experimental
+2026-08-02 18:18:28,304 | WARNING | literature_mining.publisher_tdm | Wiley TDM returned 404 for http://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1562%2F2004-03-13-rn-113.1
+  -> DOWNLOAD FAILED | Downloader did not return a full-text path.
+[384/414] DOI=10.1111/j.1751-1097.2004.tb00057.x | category=experimental
+2026-08-02 18:18:40,353 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1111/j.1751-1097.2004.tb00057.x -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_j.1751-1097.2004.tb00057.x.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1111_j.1751-1097.2004.tb00057.x.pdf
+[385/414] DOI=10.1111/j.1751-1097.2009.00625.x | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[386/414] DOI=10.1002/bio.2977 | category=experimental
+2026-08-02 18:18:50,534 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/bio.2977 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.2977.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.2977.pdf
+[387/414] DOI=10.1002/bio.1052 | category=experimental
+2026-08-02 18:19:01,238 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/bio.1052 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.1052.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.1052.pdf
+[388/414] DOI=10.1002/bio.4443 | category=experimental
+2026-08-02 18:19:12,386 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/bio.4443 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.4443.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.4443.pdf
+[389/414] DOI=10.1002/bio.4868 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[390/414] DOI=10.1002/bio.4739 | category=both
+2026-08-02 18:19:24,687 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/bio.4739 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.4739.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.4739.pdf
+[391/414] DOI=10.1002/bio.70305 | category=computational
+2026-08-02 18:19:34,648 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/bio.70305 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.70305.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.70305.pdf
+[392/414] DOI=10.1002/bio.70232 | category=experimental
+2026-08-02 18:19:44,038 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/bio.70232 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.70232.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.70232.pdf
+[393/414] DOI=10.1002/bio.4892 | category=experimental
+2026-08-02 18:19:55,255 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/bio.4892 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.4892.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.4892.pdf
+[394/414] DOI=10.1002/bio.70014 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[395/414] DOI=10.1002/bio.70153 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[396/414] DOI=10.1002/bio.1364 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[397/414] DOI=10.1002/bio.70356 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[398/414] DOI=10.1002/bio.4769 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[399/414] DOI=10.1002/bio.70098 | category=experimental
+2026-08-02 18:20:05,051 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/bio.70098 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.70098.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.70098.pdf
+[400/414] DOI=10.1002/bio.70274 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[401/414] DOI=10.1002/bio.70585 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[402/414] DOI=10.1002/bio.70444 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[403/414] DOI=10.1002/bio.70518 | category=both
+2026-08-02 18:20:17,327 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/bio.70518 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.70518.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.70518.pdf
+[404/414] DOI=10.1002/bio.70400 | category=both
+2026-08-02 18:20:26,531 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/bio.70400 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.70400.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.70400.pdf
+[405/414] DOI=10.1002/bio.70433 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[406/414] DOI=10.1002/bio.70449 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[407/414] DOI=10.1002/bio.70571 | category=general
+2026-08-02 18:20:39,160 | INFO | literature_mining.publisher_tdm | Saved Wiley PDF for 10.1002/bio.70571 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.70571.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_bio.70571.pdf
+[408/414] DOI=10.1002/bio.70404 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[409/414] DOI=10.1002/bio.70440 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[410/414] DOI=10.1002/bio.1036 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[411/414] DOI=10.1002/bio.70267 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[412/414] DOI=10.1002/bio.70432 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[413/414] DOI=10.1002/bio.70541 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[414/414] DOI=10.1002/bio.70380 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+
+Literature processing summary
+  Total records   : 414
+  parsed         : 252
+  download_failed: 16
+  parse_failed   : 0
+  skipped        : 146
+  Output file     : /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/full_records.json
+[SUCCESS]
+
+========================================================================
+RAG FILTER
+========================================================================
+Records scanned    : 414
+Records accepted   : 240
+Records rejected   : 174
+Output file        : /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/rag/rag_ready_records.json
+[SUCCESS]
+
+========================================================================
+CHUNKING
+========================================================================
+Records processed  : 240
+Chunks accepted    : 8148
+  Text             : 6665
+  Tables           : 119
+  Figures          : 1364
+Chunks rejected    : 198
+Dehyphenation      : joined=18992, hyphenated=978
+Output file        : /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/rag/chunks.json
+[SUCCESS]
+
+========================================================================
+EMBEDDING
+========================================================================
+2026-08-02 18:26:02,339 | INFO | faiss.loader | Loading faiss.
+2026-08-02 18:26:02,586 | INFO | faiss.loader | Successfully loaded faiss.
+Input file         : /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/rag/chunks.json
+Chunks loaded      : 8148
+Embedding model    : BAAI/bge-m3
+2026-08-02 18:26:02,878 | INFO | sentence_transformers.base.model | No device provided, using mps
+2026-08-02 18:26:03,414 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from BAAI/bge-m3.
+Batches: 100%|##########| 4074/4074 [11:40<00:00,  5.82it/s]
+Chunks embedded    : 8148
+Vector dimension   : 1024
+FAISS vectors      : 8148
+FAISS index        : /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/rag/vector_store/faiss.index
+Embeddings         : /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/rag/vector_store/embeddings.npy
+Vector metadata    : /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/rag/vector_store/vector_metadata.json
+Embedding config   : /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/rag/vector_store/embedding_config.json
+[SUCCESS]
+
+========================================================================
+RAG METADATA FILTER
+========================================================================
+Use metadata filter? [y/N]: 
+Category
+  0. All
+  1. both
+  2. computational
+  3. experimental
+  4. general
+  5. review
+Choose number(s), separated by commas [0]: From year [2000-2026, Enter=All]: To year [2000-2026, Enter=All]: 
+Publisher
+  0. All
+  1. Wiley
+Choose number(s), separated by commas [0]: 
+Journal
+  0. All
+  1. Advanced Functional Materials
+  2. Advanced Optical Materials
+  3. Advanced Photonics Research
+  4. Advanced Science
+  5. Asian Journal of Organic Chemistry
+  6. Chemistry - A European Journal
+  7. Chemistry - An Asian Journal
+  8. ChemPhotoChem
+  9. ChemPhysChem
+  10. European Journal of Organic Chemistry
+  11. Journal of Computational Chemistry
+  12. Journal of Physical Organic Chemistry
+  13. Luminescence
+  14. Photochemistry and Photobiology
+Choose number(s), separated by commas [0]: 
+Context type
+  0. All
+  1. figure
+  2. table
+  3. text
+Choose number(s), separated by commas [0]: 
+Full-text format
+  0. All
+  1. pdf
+Choose number(s), separated by commas [0]: 
+Active metadata filter
+------------------------------------------------------------------------
+year_from       : 2010
+year_to         : 2026
+
+========================================================================
+RAG CHAT
+========================================================================
+Choose LLM API
+  0. Cancel
+  1. DeepSeek
+  2. OpenAI
+  3. SiliconFlow
+  4. Custom OpenAI-compatible API
+Choose number [1]: LLM provider        : DeepSeek
+LLM model           : deepseek-v4-flash
+LLM base URL        : https://api.deepseek.com
+Type CHANGE FILTER to reconfigure metadata, CHANGE LLM to switch API or END SESSION to close.
+
+Question: 2026-08-02 18:39:29,556 | INFO | sentence_transformers.base.model | No device provided, using mps
+2026-08-02 18:39:30,117 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from BAAI/bge-m3.
+Batches: 100%|##########| 1/1 [00:02<00:00,  2.05s/it]
+2026-08-02 18:39:42,020 | INFO | sentence_transformers.base.model | No device provided, using mps
+2026-08-02 18:39:42,287 | INFO | sentence_transformers.base.model | No modules.json found for BAAI/bge-reranker-v2-m3, initializing a new CrossEncoder model.
+2026-08-02 18:40:03,160 | INFO | httpx | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+
+ANSWER
+========================================================================
+Excited-state intramolecular proton transfer (ESIPT) is a fundamental photophysical process in which a proton is transferred, on a sub-picosecond timeframe, from a proton donor to a proton acceptor within the same molecular entity [4]. It is a phototautomerization process in which hydrogen protons transfer to an electronegative atom via intramolecular hydrogen bond interactions [3]. The fundamental requirement is the presence of both acidic and basic moieties in close proximity within a molecule, typically involving intramolecular hydrogen bonding between a proton donor (OH/NH) and a proton acceptor (C=O/heterocyclic N) [2].
+
+The ESIPT photocycle involves a four-level process: (i) excitation from the ground state of the enol form to the first excited state (enol to enol*), (ii) proton transfer from donor to acceptor, converting enol* to keto*, (iii) emission of fluorescence as keto* returns to the keto form, and (iv) return of the thermodynamically unstable keto form to the more stable enol form [2]. This cycle is also described as E to E* to K* to K to E [6]. The process is typically ultrafast, occurring on a femtosecond to picosecond time scale [8].
+
+SOURCES
+========================================================================
+[1] Excited‐State Intramolecular Proton‐Transfer Properties of Three Tris(<i>N</i>‐Salicylideneaniline)‐Based Chromophores with Extended Conjugation
+    Section : FullText
+    DOI     : 10.1002/chem.201604315
+[2] Experimental and Theoretical Exploration of ESIPT in a Systematically Constructed Series of Benzimidazole Based Schiff Base Probes: Application as Chemosensors
+    Section : FullText
+    DOI     : 10.1002/chem.202203399
+[3] Molecular Principles of the Excited‐State Intramolecular Thiol Proton Transfers in 3‐thiolflavone Derivatives
+    Section : FullText
+    DOI     : 10.1002/asia.202300314
+[4] On the Fine‐Tuning of the Excited‐State Intramolecular Proton Transfer (ESIPT) Process in 2‐(2′‐Hydroxybenzofuran)benzazole (HBBX) Dyes
+    Section : FullText
+    DOI     : 10.1002/chem.201700299
+[5] Solid‐State Fluorophores with Combined Excited‐State Intramolecular Proton Transfer‐Aggregation‐Induced Emission as Efficient Emitters for Electroluminescent Devices
+    Section : FullText
+    DOI     : 10.1002/adpr.202100141
+[6] A <scp>CASSCF/CASPT</scp>2 insight into excited‐state intramolecular proton transfer of four imidazole derivatives
+    Section : FullText
+    DOI     : 10.1002/jcc.24216
+[7] A TD‐DFT investigation of the photo‐induced excited state intramolecular proton transfer dynamics for the novel 5,5′‐(9,9‐dihexyl‐9H‐fluorene‐2,7‐diyl)bis(2‐benzo[d]thiazol‐2‐yl)phenol) system
+    Section : FullText
+    DOI     : 10.1002/poc.4002
+[8] A TD‐DFT investigation of the photo‐induced excited state intramolecular proton transfer dynamics for the novel 5,5′‐(9,9‐dihexyl‐9H‐fluorene‐2,7‐diyl)bis(2‐benzo[d]thiazol‐2‐yl)phenol) system
+    Section : FullText
+    DOI     : 10.1002/poc.4002
+
+OUTPUT
+========================================================================
+/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json
+
+Batches: 100%|##########| 1/1 [00:01<00:00,  1.72s/it]
+Question: 2026-08-02 18:40:17,342 | INFO | httpx | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+
+ANSWER
+========================================================================
+The experimentally reported emission wavelengths for enol and keto forms vary by compound and solvent.
+
+For HDAPD-1, two shorter-wavelength emissions spanning 408 to 414 nm and 434 to 488 nm were ascribed to enol emission, and one longer-wavelength emission peaking around 579 to 584 nm was attributed to keto emission; in the HDAPD-1 film, only one emission peaking at 570 nm was observed [1]. For HDAPD-2, three emission peaks at 423 to 445 nm, 446 to 480 nm, and 513 to 524 nm were observed; in n-hexane, the enol emission had two peaks at 423 and 446 nm, with keto emission at 519 nm, and in toluene the enol emissions redshifted to 444 and 465 nm with keto emission peaking at 513 nm [1].
+
+For PyOHTr-2 in acetonitrile, dual emission from enol E* at 419 nm and keto K* at 483 nm was reported [3]. In less polar CH2Cl2, PyOHTr-2 produced weak dual emission with a low intensity band at 405 nm and a higher intensity band at 513 nm compatible with keto emission [3].
+
+For HBO in DMSO, the majority of the solvated enol emitted at 370 nm, a small fraction underwent ESIPT to give keto emission at about 475 nm, and the HBO anion emitted at 450 nm [5].
+
+For HBTA, emission peaks were at 351 nm for the enol form and 495 nm for the keto form; for HBIA, emission peaks were at 331 nm for the enol form and 458 nm for the keto form [6].
+
+For P1 and P2 in thin film, two distinct peaks were observed showing emission for enol and keto forms, with P1 emitting at 650 and 530 nm and P2 at 625 and 600 nm; P3 showed a single emission peak at 575 nm [7].
+
+For HBO 14 in neutral CH2Cl2, emission was observed at 509 and 583 nm, with the former tentatively attributed to K* and the latter to D2* [8].
+
+SOURCES
+========================================================================
+[1] Precise Regulation of Excited‐State Intramolecular Proton‐Transfer Materials for High‐Efficiency Monochromatic and White‐emitting OLEDs
+    Section : FullText
+    DOI     : 10.1002/adom.202401684
+[2] Exploration of ESIPT in 4,6‐ <i>O</i> ‐Ethylidene‐ <i>N</i> ‐(2‐hydroxybenzylidene)‐β‐D‐glucopyranosylamine and Its Application in Selective Turn‐on Response Toward Lu(III) ion
+    Section : FullText
+    DOI     : 10.1002/asia.202401432
+[3] 3‐Hydroxypyridinyl‐Substituted‐1,2,4‐Triazoles as New ESIPT Based Fluorescent Dyes: Synthesis and Structure–Fluorescence Properties Correlations
+    Section : FullText
+    DOI     : 10.1002/adom.202300336
+[4] A <scp>CASSCF/CASPT</scp>2 insight into excited‐state intramolecular proton transfer of four imidazole derivatives
+    Section : FullText
+    DOI     : 10.1002/jcc.24216
+[5] Absorption and Emission Sensitivity of 2‐(2′‐Hydroxyphenyl)benzoxazole to Solvents and Impurities
+    Section : FullText
+    DOI     : 10.1111/php.12393
+[6] Polyimides with Excited‐State Intramolecular Proton Transfer and Room‐Temperature Phosphorescence Properties by End‐capping
+    Section : FullText
+    DOI     : 10.1002/chem.202501038
+[7] Electronic Substitution Effect on ESIPT‐Driven pH and Amine Sensing: Exploring Mechanism
+    Section : FullText
+    DOI     : 10.1002/asia.202401217
+[8] Stimuli‐Induced Fluorescence Switching in Azine‐Containing Fluorophores Displaying Resonance‐Stabilized ESIPT Emission
+    Section : FullText
+    DOI     : 10.1002/chem.202402448
+
+OUTPUT
+========================================================================
+/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json
+
+Batches: 100%|##########| 1/1 [00:01<00:00,  1.39s/it]
+Question: 2026-08-02 18:40:36,764 | INFO | httpx | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+
+ANSWER
+========================================================================
+Based on the provided context, the compound with the largest reported Stokes shift is HBT-Py, with a Stokes shift of 213 nm [6].
+
+SOURCES
+========================================================================
+[1] CPL of Mellein and Related Natural Compounds: Analysis of the ESIPT Phenomenon
+    Section : FullText
+    DOI     : 10.1002/cphc.202400543
+[2] Exceedingly Large Stokes Shift Induced by Low‐Barrier H‐Bond‐Assisted Internal Charge Transfer
+    Section : FullText
+    DOI     : 10.1002/ajoc.201700179
+[3] Photochemical and Thermal Stability of Some Dihydroxyacetophenones Used as <scp>UV</scp>‐<scp>MALDI</scp>‐<scp>MS</scp> Matrices
+    Section : FullText
+    DOI     : 10.1111/php.12130
+[4] Substituent‐directed ESIPT‐coupled Aggregation‐induced Emission in Near‐infrared‐emitting Quinazoline Derivatives
+    Section : FullText
+    DOI     : 10.1002/cphc.201800579
+[5] Amine‐Imine Tautomeric Excited State Intramolecular Proton Transfer in Metal‐Organic Frameworks: Alcohol and Anion Recognition
+    Section : FullText
+    DOI     : 10.1002/chem.202404141
+[6] Exceedingly Large Stokes Shift Induced by Low‐Barrier H‐Bond‐Assisted Internal Charge Transfer
+    Section : FullText
+    DOI     : 10.1002/ajoc.201700179
+[7] A Single 2‐(2′‐Hydroxyphenyl)benzothiazole Derivative Can Achieve Pure White‐Light Emission
+    Section : FullText
+    DOI     : 10.1002/asia.201402779
+[8] In‐Depth Insights Into the Excited State Intramolecular Proton Transfer of Biologically Active Triazene Derivatives of Oxazole
+    Section : FullText
+    DOI     : 10.1002/poc.70018
+
+OUTPUT
+========================================================================
+/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json
+
+Batches: 100%|##########| 1/1 [00:01<00:00,  1.54s/it]
+Question: 2026-08-02 18:41:13,812 | INFO | httpx | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+
+ANSWER
+========================================================================
+For compound 1, the experimentally measured emission is attributed to the ESIPT process, and the major calculated vertical transition of the ESIPT tautomer has a wavelength of 372 nm, similar to the experimental spectrum [1]. For the benzimidazole compounds, the calculated fluorescence peaks of the S1-state 1-enol and 1-keto forms are 389 and 531 nm, which agree well with the experimental values of 400 and 515 nm, respectively [4]. For TPI-9, the theoretically predicted emission energies match the experimental emission energies, with the keto form calculated at 2.67 eV, close to the experimental value of 2.82 eV [6].
+
+SOURCES
+========================================================================
+[1] Influence of the Intramolecular Hydrogen Bond on the Fluorescence of 2‐<i>ortho</i>‐Aminophenyl Pyridines
+    Section : FullText
+    DOI     : 10.1002/chem.202201844
+[2] A Near‐Infrared Emissive π‐Conjugated Polymer Consisting of an Excited‐State Intramolecular Proton Transfer Unit
+    Section : FullText
+    DOI     : 10.1002/ajoc.202000234
+[3] A Near‐Infrared Emissive π‐Conjugated Polymer Consisting of an Excited‐State Intramolecular Proton Transfer Unit
+    Section : FullText
+    DOI     : 10.1002/ajoc.202000234
+[4] Theoretical insights into the ESIPT process for π‐conjugated benzimidazole compounds
+    Section : FullText
+    DOI     : 10.1002/poc.3868
+[5] Experimental and Theoretical Exploration of ESIPT in a Systematically Constructed Series of Benzimidazole Based Schiff Base Probes: Application as Chemosensors
+    Section : FullText
+    DOI     : 10.1002/chem.202203399
+[6] A Selective Excited‐State Intramolecular‐Proton‐Transfer (ESIPT) Sensor for Copper(II) Based on Chelation‐Enhanced Quenching and “Off‐On” Detection of Amino Acids
+    Section : FullText
+    DOI     : 10.1002/chem.202203652
+[7] Green Multicomponent One‐Pot Synthesis of 2‐(2′‐Hydroxyphenyl)Imidazo[1,2‐a]Pyridine Analogs with an Intramolecular Hydrogen‐Bonded Eight‐Membered Ring Exhibiting Excited‐State Intramolecular Proton Transfer Luminescence
+    Section : FullText
+    DOI     : 10.1002/ejoc.202500630
+[8] AIE‐ESIPT Photoluminescent Probe Based on 3‐(3‐Hydroxypyridin‐2‐yl)isoquinolin‐4‐ol for the Detection of Intracellular Hydrogen Peroxide
+    Section : FullText
+    DOI     : 10.1002/chem.202401451
+
+OUTPUT
+========================================================================
+/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json
+
+Batches: 100%|##########| 1/1 [00:01<00:00,  1.75s/it]
+Question: 2026-08-02 18:42:04,031 | INFO | httpx | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+
+ANSWER
+========================================================================
+Solvent polarity affects the relative intensities of enol and keto emission in ESIPT fluorophores in several ways. In polar solvents, intermolecular hydrogen bonding can form between the solvent and the proton of the ESIPT molecule, which suppresses the intramolecular hydrogen bond and thus the ESIPT process, so the enol emission becomes dominant [2]. Conversely, in non-polar or weakly polar solvents, the ESIPT process proceeds and only the keto emission is observed [2][3]. For example, in one study, molecules in low-to-moderate polarity solvents (toluene, THF, dioxane, chloroform) showed pure keto emission, whereas in the high-polarity solvent acetonitrile, pure enol emission was seen because the nitrile group stabilizes the enol form through C≡N···H-O intermolecular hydrogen bonding, weakening the proton transfer rate [6]. Additionally, in another case, as solvent polarity decreased, the excited-state enol form transitioned to the excited-state keto form, with emission peaks shifting accordingly [5]. The enol emission is also affected by solvent polarity while the keto emission is relatively stable in some systems [1].
+
+SOURCES
+========================================================================
+[1] Fine‐Tuning Molecular Structure of Salicylaldehyde Schiff Base for Solid‐State Photochromic Mechanism
+    Section : FullText
+    DOI     : 10.1002/bio.70232
+[2] Hydroxy‐Tetraphenylimidazole Derivatives as Efficient Blue Emissive Materials for Electroluminescent Devices
+    Section : FullText
+    DOI     : 10.1002/asia.202200266
+[3] Absorption and Emission Sensitivity of 2‐(2′‐Hydroxyphenyl)benzoxazole to Solvents and Impurities
+    Section : FullText
+    DOI     : 10.1111/php.12393
+[4] Multicolor Polymer Mechanochromism from an Ultrasensitive Concentration‐Dependent Excited State Intramolecular Proton Transfer Mechanophore
+    Section : FullText
+    DOI     : 10.1002/adom.202400733
+[5] Polyimides with Excited‐State Intramolecular Proton Transfer and Room‐Temperature Phosphorescence Properties by End‐capping
+    Section : FullText
+    DOI     : 10.1002/chem.202501038
+[6] Solid‐State Fluorophores with Combined Excited‐State Intramolecular Proton Transfer‐Aggregation‐Induced Emission as Efficient Emitters for Electroluminescent Devices
+    Section : FullText
+    DOI     : 10.1002/adpr.202100141
+[7] Nitrostyrene‐Modified 2‐(2‐Hydroxyphenyl)benzothiazole: Enol‐Emission Solvatochromism by ESICT‐ESIPT and Aggregation‐Induced Emission Enhancement
+    Section : FullText
+    DOI     : 10.1002/chem.201803938
+[8] Theoretical insights into effects of solvent polarity on excited‐state N–H proton transfer behavior for a new fluorophore of 3‐tosylamino‐<i>N</i>‐cyclohexylphthalimide
+    Section : FullText
+    DOI     : 10.1002/poc.4320
+
+OUTPUT
+========================================================================
+/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json
+
+Batches: 100%|##########| 1/1 [00:01<00:00,  1.12s/it]
+Question: 2026-08-02 18:42:42,750 | INFO | httpx | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+
+ANSWER
+========================================================================
+The computational methods and basis sets used to calculate ESIPT proton-transfer potential-energy surfaces vary across studies.
+
+In one study, the wB97XD functional with the mixed GENECP basis set was used, applying 6-311+G(d,p) for C, N, H, and O and SDD for lutetium, with IEF-PCM for MeOH [1]. Transition states for the enol and keto forms were calculated at the wB97XD/6-311+G(d,p) level [1].
+
+Another study used DFT and TD-DFT with the B3LYP-D3 functional and Def2-TZVP basis set in vacuum, and also evaluated the PES with wB97X-D3/aug-cc-pVDZ [2].
+
+A third study used DFT and TD-DFT with B3LYP and TZVP basis sets, employing the IEFPCM model for solvents, and constructed S0 and S1 PESs by twisting the OH bond and increasing the O-H distance [3].
+
+Another work used DFT and TDDFT methods at the TDDFT/B3LYP level to construct S0 and S1 PESs via constrained optimizations varying the O-H distance [4].
+
+One study used DFT and TDDFT with the CAM-B3LYP functional and TZVP basis set to calculate potential energy curves [5].
+
+Another used the M06-2X functional with 6-31G(d) for geometry optimizations and 6-311+G(2d,p) for transition-energy calculations, locating transition states with one imaginary frequency [6].
+
+A CASSCF/CASPT2 study obtained constrained energy profiles by fixing the N12H1 distance, with CASPT2 single-point energies using the 6-31G* basis set and a 6e/6o active space, and a larger CAS(10e/9o) for one compound [7].
+
+Finally, one study used B3LYP/6-31G(d,p) for ground-state PESs at fixed O-H distances, and CAM-B3LYP/6-31G(d,p) for vertical excited energies to construct S1 potential-energy curves [8].
+
+SOURCES
+========================================================================
+[1] Exploration of ESIPT in 4,6‐ <i>O</i> ‐Ethylidene‐ <i>N</i> ‐(2‐hydroxybenzylidene)‐β‐D‐glucopyranosylamine and Its Application in Selective Turn‐on Response Toward Lu(III) ion
+    Section : FullText
+    DOI     : 10.1002/asia.202401432
+[2] Revealing the <scp>ESIPT</scp> process in benzoxazole fluorophores within polymeric matrices through theory and experiment
+    Section : FullText
+    DOI     : 10.1111/php.13991
+[3] Excited‐state intramolecular proton transfer of 6‐amino‐2‐(2′‐hydroxyphenyl) benzoxazole (6A‐HBO) in different solvents
+    Section : FullText
+    DOI     : 10.1002/poc.3901
+[4] Investigation on the excited state intramolecular proton transfer process for the novel 2‐(3,5‐dichloro‐2‐hydroxy‐phenyl)‐benzooxazole‐5‐carboxylicacid system
+    Section : FullText
+    DOI     : 10.1002/poc.3989
+[5] Design of a Fluorescent Probe for Hydrogen Peroxide Detection in <scp> <i>Escherichia coli</i> </scp> Fermentation Broth Based on ESIPT Mechanism
+    Section : FullText
+    DOI     : 10.1002/poc.70072
+[6] On the Fine‐Tuning of the Excited‐State Intramolecular Proton Transfer (ESIPT) Process in 2‐(2′‐Hydroxybenzofuran)benzazole (HBBX) Dyes
+    Section : FullText
+    DOI     : 10.1002/chem.201700299
+[7] A <scp>CASSCF/CASPT</scp>2 insight into excited‐state intramolecular proton transfer of four imidazole derivatives
+    Section : FullText
+    DOI     : 10.1002/jcc.24216
+[8] A Single 2‐(2′‐Hydroxyphenyl)benzothiazole Derivative Can Achieve Pure White‐Light Emission
+    Section : FullText
+    DOI     : 10.1002/asia.201402779
+
+OUTPUT
+========================================================================
+/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json
+
+Batches: 100%|##########| 1/1 [00:01<00:00,  1.52s/it]
+Question: 2026-08-02 18:42:57,391 | INFO | httpx | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+
+ANSWER
+========================================================================
+The proton-transfer process is not reported as barrierless in all ESIPT compounds; evidence shows it can involve finite, measurable barriers in some cases.
+
+For example, in hydroxynaphthaldehyde compounds HN12, HN21, and HN23, the S1 potential energy surface reveals a double-well character with small or no energy barrier. The barrier for conversion of the N-form to the PT-form on the S1 surface is about 1.266 kcal/mol for HN12 and about 1.947 kcal/mol for HN21, whereas the PEC for ESIPT in HN23 is predicted to be essentially barrierless [2]. These values come from TDDFT/B3LYP/6-31G** calculations, and although the process is essentially barrierless in all three compounds, close inspection of the potential energy curves reveals subtle differences in barrier heights [5].
+
+In the thiazole complex BTHMB, the forward proton transfer reaction barrier in the S1 state is 0.23, 0.27, 0.31, and 0.39 kcal/mol in ACN, DCM, CHCl3, and DOX solvents, respectively, which is significantly lower than the reverse barrier, favoring ESIPT [7]. This indicates a small but nonzero barrier rather than a strictly barrierless process.
+
+For 2-hydroxybenzophenone (2-HOBP) derivatives, one theoretical paper predicted that ESIPT is essentially a barrierless process that leads to the keto form in the excited state [4]. However, this emission from the excited-state keto tautomer has never been demonstrated experimentally on 2-HOBP analogues [4].
+
+Additionally, for N-H-type intramolecular hydrogen-bonded systems, the lower acidity of the N-H proton and the associated weaker hydrogen bond may result in a finite rate of ESIPT, which is suitable for experimental exploration [3]. This contrasts with many O-H intramolecular hydrogen-bonded systems, where ESIPT is a highly exergonic process that takes place essentially without a barrier [3].
+
+In summary, while many ESIPT systems are essentially barrierless, others, such as HN12, HN21, and BTHMB, exhibit small but finite barriers, and N-H-type systems may show finite rates. The evidence is sufficient to conclude that barrierless behavior is not universal.
+
+SOURCES
+========================================================================
+[1] Evidence for Two‐Photon Absorption‐Induced ESIPT of Chromophores Containing Hydroxyl and Imino Groups
+    Section : FullText
+    DOI     : 10.1002/cphc.201100885
+[2] Inequivalence of substitution pairs in hydroxynaphthaldehyde: A theoretical measurement by intramolecular hydrogen bond strength, aromaticity, and excited‐state intramolecular proton transfer reaction
+    Section : FullText
+    DOI     : 10.1002/jcc.21592
+[3] N−H‐Type Excited‐State Proton Transfer in Compounds Possessing a Seven‐Membered‐Ring Intramolecular Hydrogen Bond
+    Section : FullText
+    DOI     : 10.1002/chem.201602425
+[4] A Reevaluation of the Photolytic Properties of 2‐Hydroxybenzophenone‐Based UV Sunscreens: Are Chemical Sunscreens Inoffensive?
+    Section : FullText
+    DOI     : 10.1002/cphc.201402703
+[5] Inequivalence of substitution pairs in hydroxynaphthaldehyde: A theoretical measurement by intramolecular hydrogen bond strength, aromaticity, and excited‐state intramolecular proton transfer reaction
+    Section : FullText
+    DOI     : 10.1002/jcc.21592
+[6] A Reevaluation of the Photolytic Properties of 2‐Hydroxybenzophenone‐Based UV Sunscreens: Are Chemical Sunscreens Inoffensive?
+    Section : FullText
+    DOI     : 10.1002/cphc.201402703
+[7] Theoretical study on excited state intramolecular proton transfer mechanism of thiazole complex in different kinds of solvents
+    Section : FullText
+    DOI     : 10.1002/poc.4328
+[8] Ethynyl‐Tolyl Extended 2‐(2′‐Hydroxyphenyl)benzoxazole Dyes: Solution and Solid‐state Excited‐State Intramolecular Proton Transfer (ESIPT) Emitters
+    Section : FullText
+    DOI     : 10.1002/ejoc.201801590
+
+OUTPUT
+========================================================================
+/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json
+
+Batches: 100%|##########| 1/1 [00:01<00:00,  1.39s/it]
+Question: 2026-08-02 18:43:23,223 | INFO | httpx | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+
+ANSWER
+========================================================================
+The context provided does not contain any information about DOI 10.1021/acs.jpcc.8b03248. No fluorescence wavelength or environmental response for that publication is reported in the numbered passages. The evidence is insufficient to answer the question.
+
+SOURCES
+========================================================================
+[1] Design of a Fluorescent Probe for Hydrogen Peroxide Detection in <scp> <i>Escherichia coli</i> </scp> Fermentation Broth Based on ESIPT Mechanism
+    Section : FullText
+    DOI     : 10.1002/poc.70072
+[2] Dual‐Mode Ratiometric ESIPT Probes for Vapor‐Phase Detection of a Pulmonary Agent: Leveraging Machine Learning for High‐Precision Quantitative Analysis
+    Section : FullText
+    DOI     : 10.1002/asia.202401676
+[3] Effect of Cucurbit[7]uril on contrasting binding with flavonoids: Insights from spectroscopy and calorimetric studies
+    Section : FullText
+    DOI     : 10.1002/poc.4559
+[4] AI‐Powered Mining of Highly Customized and Superior ESIPT‐Based Fluorescent Probes
+    Section : FullText
+    DOI     : 10.1002/advs.202405596
+[5] Tuning Emission Wavelength of Polymorphous Crystal via Controllable Alkyl Chain Stacking and Its Vapor‐ and Thermo‐Responsive Fluorescence
+    Section : FullText
+    DOI     : 10.1002/chem.201900722
+[6] Effect of Cucurbit[7]uril on contrasting binding with flavonoids: Insights from spectroscopy and calorimetric studies
+    Section : FullText
+    DOI     : 10.1002/poc.4559
+[7] New ESIPT‐Dyes of Record Capacity to Fluorescence Detection of H‐Bond Donor and Acceptor Molecules, Including Local Water Concentration
+    Section : figure
+    DOI     : 10.1002/chem.202502388
+
+OUTPUT
+========================================================================
+/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json
+
+Batches: 100%|##########| 1/1 [00:02<00:00,  2.07s/it]
+Question: 2026-08-02 18:44:14,751 | INFO | httpx | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+
+ANSWER
+========================================================================
+The context provided does not contain any information about DOI 10.1002/chem.202502388. The numbered passages cover other DOIs and topics, but none report fluorescence wavelength or environmental response for that specific DOI. Evidence is insufficient to answer the question.
+
+SOURCES
+========================================================================
+[1] Tuning Emission Wavelength of Polymorphous Crystal via Controllable Alkyl Chain Stacking and Its Vapor‐ and Thermo‐Responsive Fluorescence
+    Section : FullText
+    DOI     : 10.1002/chem.201900722
+[2] Dual‐Mode Ratiometric ESIPT Probes for Vapor‐Phase Detection of a Pulmonary Agent: Leveraging Machine Learning for High‐Precision Quantitative Analysis
+    Section : FullText
+    DOI     : 10.1002/asia.202401676
+[3] Design of a Fluorescent Probe for Hydrogen Peroxide Detection in <scp> <i>Escherichia coli</i> </scp> Fermentation Broth Based on ESIPT Mechanism
+    Section : FullText
+    DOI     : 10.1002/poc.70072
+[4] Stimuli‐Induced Fluorescence Switching in Azine‐Containing Fluorophores Displaying Resonance‐Stabilized ESIPT Emission
+    Section : FullText
+    DOI     : 10.1002/chem.202402448
+[5] Effect of Cucurbit[7]uril on contrasting binding with flavonoids: Insights from spectroscopy and calorimetric studies
+    Section : FullText
+    DOI     : 10.1002/poc.4559
+
+OUTPUT
+========================================================================
+/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json
+
+Batches: 100%|##########| 1/1 [00:01<00:00,  1.48s/it]
+Question: 2026-08-02 18:44:57,596 | INFO | httpx | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+
+ANSWER
+========================================================================
+The context does not provide a complete database of PLQY values for every ESIPT compound. It contains PLQY values only for specific compounds in specific studies.
+
+For the sterically hindered HBO emitters, PLQY values recorded as absolute with an integration sphere are 45–68% in the solid state, regardless of solvent [2].
+
+For the coordination polymer study, PLQY values are given for HPI2C-F (35.0%), HPI2C-3F (44.8%), HPI2C (9.0%), HPI2C-2F (6.0%), Cd-HPI2C-F (58.7%) and LIFM-101 (21.8%) [4].
+
+The other passages contain numerical tables and experimental details but do not explicitly list PLQY values for all ESIPT compounds in a database. Therefore, the exact PLQY of every ESIPT compound cannot be provided from the given context.
+
+SOURCES
+========================================================================
+[1] On the Fine‐Tuning of the Excited‐State Intramolecular Proton Transfer (ESIPT) Process in 2‐(2′‐Hydroxybenzofuran)benzazole (HBBX) Dyes
+    Section : FullText
+    DOI     : 10.1002/chem.201700299
+[2] Sterically Hindered 2‐(2’‐Hydroxyphenyl)benzoxazole (HBO) Emitters: Synthesis, Spectroscopic Studies, and Theoretical Calculations
+    Section : FullText
+    DOI     : 10.1002/ejoc.202200661
+[3] On the Fine‐Tuning of the Excited‐State Intramolecular Proton Transfer (ESIPT) Process in 2‐(2′‐Hydroxybenzofuran)benzazole (HBBX) Dyes
+    Section : FullText
+    DOI     : 10.1002/chem.201700299
+[4] TADF Regulation by Tuning Keto‐Energy Levels, ISC/RISC Equilibrium in Coordination Polymers with Excited State Intramolecular Proton Transfer (ESIPT)
+    Section : FullText
+    DOI     : 10.1002/adom.202303025
+[5] Polarity‐Induced Excited‐State Intramolecular Proton Transfer (ESIPT) in a Pair of Supramolecular Isomeric Multifunctional Dynamic Metal–Organic Frameworks
+    Section : FullText
+    DOI     : 10.1002/chem.201902673
+[6] Electronic Substitution Effect on ESIPT‐Driven pH and Amine Sensing: Exploring Mechanism
+    Section : FullText
+    DOI     : 10.1002/asia.202401217
+[7] Exploration of ESIPT in 4,6‐ <i>O</i> ‐Ethylidene‐ <i>N</i> ‐(2‐hydroxybenzylidene)‐β‐D‐glucopyranosylamine and Its Application in Selective Turn‐on Response Toward Lu(III) ion
+    Section : FullText
+    DOI     : 10.1002/asia.202401432
+
+OUTPUT
+========================================================================
+/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json
+
+Batches: 100%|##########| 1/1 [00:01<00:00,  1.19s/it]
+Question: 
+ANSWER
+========================================================================
+No relevant evidence was found in the indexed corpus.
+
+SOURCES
+========================================================================
+No sources.
+
+OUTPUT
+========================================================================
+/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json
+
+Batches: 100%|##########| 1/1 [00:01<00:00,  1.59s/it]
+Question: 2026-08-02 18:46:13,802 | INFO | httpx | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+
+ANSWER
+========================================================================
+ESIPT stands for excited-state intramolecular proton transfer. It is a phototautomerization process in which a hydrogen proton transfers to an electronegative atom through an intramolecular hydrogen bond [4]. It is a kind of chemical reaction related to hydrogen bonds and is often considered a prototype of proton-transfer reactions that are basic for chemistry and biochemistry [1].
+
+The process works like this. Upon electronic excitation, the stable ground-state structure, called the enol form, is projected onto an excited-state potential energy surface where the position of the proton becomes unstable [1]. The energy difference between the local excited state and the relaxed excited state provides the driving force for transferring the proton, while the slope of the surface connecting these two points determines the relative kinetics [1]. During ESIPT, the excited-state enol form (enol*) converts into the excited-state product, called the keto form (keto*), which is the proton-transferred tautomer [1]. ESIPT is a four-step cyclic process in which keto-enol tautomerisation occurs upon photoexcitation, resulting in dual emission from the excited enol and keto forms [8].
+
+A key feature of ESIPT is the large Stokes shift. The keto* form can emit a second fluorescence that is distinct from that of the enol* structure, and the significant Stokes shift can be as large as 6000 to 12000 cm^-1 [1]. Other sources report a range of 6000 to 10000 cm^-1 [6]. Generally, the emission of enol compounds appears at lower wavelengths than that of the corresponding keto form [8]. This large spectral separation between absorption and emission bands is a hallmark of ESIPT [7].
+
+ESIPT requires a strong intramolecular hydrogen bond, typically between a proton acceptor such as nitrogen or carbonyl oxygen and a donor such as O-H or N-H [1]. The presence of a donor-hydrogen-acceptor type of hydrogen bonding is responsible for the keto-enamine-enolimine tautomerism that leads to ESIPT [8]. The process is ultrafast, occurring in less than a picosecond [6].
+
+ESIPT is important because it has catalyzed the advancement of innovative photoactive materials across chemistry and materials science, leading to developments in optical sensors, light-emitting diodes, lasing materials, radiation scintillators, and imaging agents [3]. It is also frequently used to develop versatile fluorescence probes and organic light-emitting diodes because a huge Stokes shift can be achieved through the ESIPT effect [4].
+
+SOURCES
+========================================================================
+[1] A theoretical study on the ESPT mechanism for a novel Bis‐HPBT fluorophore
+    Section : FullText
+    DOI     : 10.1002/poc.3821
+[2] Metal‐Free Synthesis of Hydroxybenzimidazole‐Derived ESIPT‐AIE Fluorophore Showing Time‐Dependent Emission: Synthesis, Computational Study, and Application in Esterase Sensing
+    Section : FullText
+    DOI     : 10.1002/asia.70448
+[3] Revealing the <scp>ESIPT</scp> process in benzoxazole fluorophores within polymeric matrices through theory and experiment
+    Section : FullText
+    DOI     : 10.1111/php.13991
+[4] Molecular Principles of the Excited‐State Intramolecular Thiol Proton Transfers in 3‐thiolflavone Derivatives
+    Section : FullText
+    DOI     : 10.1002/asia.202300314
+[5] Water‐ and Acid‐Mediated Excited‐State Intramolecular Proton Transfer and Decarboxylation Reactions of Ketoprofen in Water‐Rich and Acidic Aqueous Solutions
+    Section : FullText
+    DOI     : 10.1002/chem.201003297
+[6] Theoretical elaboration about the excited state dynamical behaviors for a novel fluorescent sensor
+    Section : FullText
+    DOI     : 10.1002/poc.3931
+[7] Ethynyl‐Tolyl Extended 2‐(2′‐Hydroxyphenyl)benzoxazole Dyes: Solution and Solid‐state Excited‐State Intramolecular Proton Transfer (ESIPT) Emitters
+    Section : FullText
+    DOI     : 10.1002/ejoc.201801590
+[8] Exploration of ESIPT in 4,6‐ <i>O</i> ‐Ethylidene‐ <i>N</i> ‐(2‐hydroxybenzylidene)‐β‐D‐glucopyranosylamine and Its Application in Selective Turn‐on Response Toward Lu(III) ion
+    Section : FullText
+    DOI     : 10.1002/asia.202401432
+
+OUTPUT
+========================================================================
+/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json
+
+Batches: 100%|##########| 1/1 [00:05<00:00,  5.63s/it]
+Question: 2026-08-02 18:49:10,225 | INFO | httpx | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+
+ANSWER
+========================================================================
+ESIPT stands for excited-state intramolecular proton transfer. It is a special trick some molecules can do when they are hit by light [1][2].
+
+Imagine a molecule like a tiny seesaw with two parts: one part holds a proton (a tiny particle), and the other part can catch it [1][2]. When light shines on the molecule, the part holding the proton gets very excited and wants to let go, while the other part becomes very good at catching it [1][5]. So, the proton jumps from one side to the other [1][2].
+
+This jump happens very fast, and it changes the molecule's shape [1][4]. Because of this change, the molecule gives off light of a different color than the light it took in [1][4]. This new light has a very big color shift, which can be as large as 6000 to 12000 cm^-1 [1][2]. This is why these molecules are useful for making glowing materials and sensors [3][7].
+
+SOURCES
+========================================================================
+[1] A theoretical study on the ESPT mechanism for a novel Bis‐HPBT fluorophore
+    Section : FullText
+    DOI     : 10.1002/poc.3821
+[2] Revealing the <scp>ESIPT</scp> process in benzoxazole fluorophores within polymeric matrices through theory and experiment
+    Section : FullText
+    DOI     : 10.1111/php.13991
+[3] Molecular Principles of the Excited‐State Intramolecular Thiol Proton Transfers in 3‐thiolflavone Derivatives
+    Section : FullText
+    DOI     : 10.1002/asia.202300314
+[4] A Near‐Infrared Emissive π‐Conjugated Polymer Consisting of an Excited‐State Intramolecular Proton Transfer Unit
+    Section : table
+    DOI     : 10.1002/ajoc.202000234
+[5] Water‐ and Acid‐Mediated Excited‐State Intramolecular Proton Transfer and Decarboxylation Reactions of Ketoprofen in Water‐Rich and Acidic Aqueous Solutions
+    Section : FullText
+    DOI     : 10.1002/chem.201003297
+[6] Hybridization of Triphenylamine and Salicylaldehyde: A Facile Strategy to Construct Aggregation‐Induced Emission Luminogens with Excited‐State Intramolecular Proton Transfer for Specific Lipid Droplets and Gram‐Positive Bacteria Imaging
+    Section : FullText
+    DOI     : 10.1002/adom.201902027
+[7] Electronic Substitution Effect on ESIPT‐Driven pH and Amine Sensing: Exploring Mechanism
+    Section : FullText
+    DOI     : 10.1002/asia.202401217
+[8] Proton Pachinko: Probing Excited‐State Intramolecular Proton Transfer of St. John's Wort‐Derived Fluorescent Photosensitizer Hypericin with Ultrafast Spectroscopy**
+    Section : FullText
+    DOI     : 10.1002/chem.202500639
+
+OUTPUT
+========================================================================
+/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json
+
+Batches: 100%|##########| 1/1 [00:01<00:00,  1.44s/it]
+Question: 
+ANSWER
+========================================================================
+No relevant evidence was found in the indexed corpus.
+
+SOURCES
+========================================================================
+No sources.
+
+OUTPUT
+========================================================================
+/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json
+
+Question: 
+========================================================================
+LLM API
+========================================================================
+Choose LLM API
+  0. Cancel
+  1. DeepSeek
+  2. OpenAI
+  3. SiliconFlow
+  4. Custom OpenAI-compatible API
+Choose number [1]: [FAILED] API key for SiliconFlow was not found in /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/.env. Set LLM_API_KEY or SILICONFLOW_API_KEY.
+Please choose another LLM API or update the API key in /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/.env.
+Press Enter to reload .env and choose again: Environment reloaded : /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/.env
+
+Choose LLM API
+  0. Cancel
+  1. DeepSeek
+  2. OpenAI
+  3. SiliconFlow
+  4. Custom OpenAI-compatible API
+Choose number [1]: 
+Batches: 100%|##########| 1/1 [00:01<00:00,  1.41s/it]
+Question: 2026-08-02 18:50:35,555 | INFO | httpx | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+
+ANSWER
+========================================================================
+Based on the provided context, filter paper strips were used as substrates for detecting various analytes. In one study, P1-impregnated filter paper strips were exposed to saturated vapours of amines for 1 minute, and emission changes were observed for ammonia, hydrazine, TEA, PDA, BDA and EDA, but not for DETA, HDA, and histamine due to their lower vapour pressure [1]. In another study, filter paper strips coated with chemosensor MKG-12 were used for the detection of Al3+ ions, where only Al3+-containing strips displayed yellow fluorescence [2]. Additionally, P1-impregnated filter paper strips were used to detect seafood spoilage by observing fluorescence colour changes over a 24 h span, with P1 showing an observable change after 12 h [3]. The context also mentions a schematic illustration of detecting N2H4 vapor and pH value employing filter paper loaded with probe CASA [4].
+
+SOURCES
+========================================================================
+[1] Electronic Substitution Effect on ESIPT‐Driven pH and Amine Sensing: Exploring Mechanism
+    Section : FullText
+    DOI     : 10.1002/asia.202401217
+[2] Chromogenic ‘Naked Eye’ and ‘Turn‐On’ Fluorescent Sensor for Detection of Al <sup>3+</sup> Ion Based on Naphthalene Carbohydrazide: Mimicking Logic Gate Applications
+    Section : FullText
+    DOI     : 10.1002/bio.70400
+[3] Electronic Substitution Effect on ESIPT‐Driven pH and Amine Sensing: Exploring Mechanism
+    Section : FullText
+    DOI     : 10.1002/asia.202401217
+[4] Bifunctional Bile Acid‐Salicylaldehyde Based Fluorescent Probe for Excellent Detection of Hydrazine and pH, and Multiple Applications in Environmental Samples, Smartphone‐Assisted System, Paper Strips, and Living Cells
+    Section : figure
+    DOI     : 10.1002/bio.70571
+
+OUTPUT
+========================================================================
+/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/rag_answers.json
+
+Question: 
+========================================================================
+RAG METADATA FILTER
+========================================================================
+Use metadata filter? [y/N]: 
+Category
+  0. All
+  1. both
+  2. computational
+  3. experimental
+  4. general
+  5. review
+Choose number(s), separated by commas [0]: From year [2000-2026, Enter=All]: To year [2000-2026, Enter=All]: 
+Publisher
+  0. All
+  1. Wiley
+Choose number(s), separated by commas [0]: 
+Journal
+  0. All
+  1. Advanced Functional Materials
+  2. Advanced Optical Materials
+  3. Advanced Photonics Research
+  4. Advanced Science
+  5. Asian Journal of Organic Chemistry
+  6. Chemistry - A European Journal
+  7. Chemistry - An Asian Journal
+  8. ChemPhotoChem
+  9. ChemPhysChem
+  10. European Journal of Organic Chemistry
+  11. Journal of Computational Chemistry
+  12. Journal of Physical Organic Chemistry
+  13. Luminescence
+  14. Photochemistry and Photobiology
+Choose number(s), separated by commas [0]: 
+Context type
+  0. All
+  1. figure
+  2. table
+  3. text
+Choose number(s), separated by commas [0]: 
+Full-text format
+  0. All
+  1. pdf
+Choose number(s), separated by commas [0]: 
+Active metadata filter
+------------------------------------------------------------------------
+category        : ['review']
+
+Question: 
+RAG CHAT ENDED
+========================================================================
+
+========================================================================
+PIPELINE COMPLETE
+========================================================================
+[SUCCESS]
+Run end   : 2026-08-02T18:51:03
+Log file  : /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/terminal.out
+
+========================================================================
+LLM-RAG PIPELINE
+========================================================================
+Run start : 2026-08-02T23:44:29
+Mode      : Full pipeline
+Stages    : discovery -> classification -> download -> filter -> chunking -> embedding
+Log file  : /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/output/terminal.out
+
+========================================================================
+OPENALEX DISCOVERY
+========================================================================
+[SKIPPED] | checkpoint valid
+
+========================================================================
+CLASSIFICATION
+========================================================================
+[SKIPPED] | checkpoint valid
+
+========================================================================
+DOWNLOAD / PARSE / ASSETS
+========================================================================
+2026-08-02 23:44:30,504 | INFO | literature_mining.publisher_tdm | Initialized PublisherTDMDownloader with curl_cffi profile: chrome120
+[1/414] DOI=10.1002/adom.202001952 | category=general
+2026-08-02 23:44:30,505 | INFO | literature_mining.publisher_tdm | Wiley PDF already exists for 10.1002/adom.202001952 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202001952.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202001952.pdf
+[2/414] DOI=10.1002/adom.201700027 | category=general
+2026-08-02 23:44:31,871 | INFO | literature_mining.publisher_tdm | Wiley PDF already exists for 10.1002/adom.201700027 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201700027.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201700027.pdf
+[3/414] DOI=10.1002/adom.201801349 | category=experimental
+2026-08-02 23:44:32,489 | INFO | literature_mining.publisher_tdm | Wiley PDF already exists for 10.1002/adom.201801349 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201801349.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201801349.pdf
+[4/414] DOI=10.1002/adom.201902027 | category=experimental
+2026-08-02 23:44:33,410 | INFO | literature_mining.publisher_tdm | Wiley PDF already exists for 10.1002/adom.201902027 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201902027.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201902027.pdf
+[5/414] DOI=10.1002/adom.202170097 | category=general
+2026-08-02 23:44:34,026 | INFO | literature_mining.publisher_tdm | Wiley PDF already exists for 10.1002/adom.202170097 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202170097.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202170097.pdf
+[6/414] DOI=10.1002/adom.201700353 | category=both
+2026-08-02 23:44:34,040 | INFO | literature_mining.publisher_tdm | Wiley PDF already exists for 10.1002/adom.201700353 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201700353.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201700353.pdf
+[7/414] DOI=10.1002/adom.202101774 | category=experimental
+2026-08-02 23:44:34,845 | INFO | literature_mining.publisher_tdm | Wiley PDF already exists for 10.1002/adom.202101774 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202101774.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202101774.pdf
+[8/414] DOI=10.1002/adom.202400733 | category=general
+2026-08-02 23:44:35,373 | INFO | literature_mining.publisher_tdm | Wiley PDF already exists for 10.1002/adom.202400733 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202400733.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202400733.pdf
+[9/414] DOI=10.1002/adom.202303025 | category=computational
+2026-08-02 23:44:36,285 | INFO | literature_mining.publisher_tdm | Wiley PDF already exists for 10.1002/adom.202303025 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202303025.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202303025.pdf
+[10/414] DOI=10.1002/adom.202401684 | category=experimental
+2026-08-02 23:44:36,999 | INFO | literature_mining.publisher_tdm | Wiley PDF already exists for 10.1002/adom.202401684 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202401684.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202401684.pdf
+[11/414] DOI=10.1002/adom.202400840 | category=both
+2026-08-02 23:44:39,073 | INFO | literature_mining.publisher_tdm | Wiley PDF already exists for 10.1002/adom.202400840 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202400840.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202400840.pdf
+[12/414] DOI=10.1002/adom.202100832 | category=computational
+2026-08-02 23:44:40,060 | INFO | literature_mining.publisher_tdm | Wiley PDF already exists for 10.1002/adom.202100832 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202100832.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202100832.pdf
+[13/414] DOI=10.1002/adom.201500699 | category=other
+  -> SKIPPED | Category 'other' is not included in DOWNLOAD_CATEGORIES.
+[14/414] DOI=10.1002/adom.202501238 | category=general
+2026-08-02 23:44:40,791 | INFO | literature_mining.publisher_tdm | Wiley PDF already exists for 10.1002/adom.202501238 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202501238.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202501238.pdf
+[15/414] DOI=10.1002/adom.201902158 | category=computational
+2026-08-02 23:44:41,443 | INFO | literature_mining.publisher_tdm | Wiley PDF already exists for 10.1002/adom.201902158 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201902158.pdf
+  -> PARSED | format=pdf | path=/Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.201902158.pdf
+[16/414] DOI=10.1002/adom.202300336 | category=both
+2026-08-02 23:44:42,141 | INFO | literature_mining.publisher_tdm | Wiley PDF already exists for 10.1002/adom.202300336 -> /Users/caoson/Desktop/Uni/HKUST/CS/LLM_RAG/data/literature_mining/raw/wiley/pdf/10.1002_adom.202300336.pdf
