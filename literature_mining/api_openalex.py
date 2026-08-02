@@ -1,5 +1,5 @@
 """
-OpenAlex API client for discovering OLED literature records.
+OpenAlex API client for discovering ESIPT literature records.
 
 This module:
 1. Reads API and search settings from ``config.py``.
@@ -18,6 +18,8 @@ import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Set
+
+from literature_mining.utils import OpenAlexWorkRecord
 
 import requests
 
@@ -38,6 +40,7 @@ from literature_mining.config import (
     WHITELIST_JOURNALS_PATH,
     YEAR_END,
     YEAR_START,
+    OPENALEX_MAILTO,
 )
 from literature_mining.utils import normalize_doi, reconstruct_abstract
 
@@ -46,29 +49,13 @@ MAX_OPENALEX_PER_PAGE = 100
 MAX_WORKS_PER_QUERY = 300
 
 
-@dataclass
-class OpenAlexWorkRecord:
-    openalex_id: str
-    doi: str
-    title: str
-    journal: str
-    publisher: Optional[str]
-    year: Optional[int]
-    work_type: Optional[str]
-    source_query: str
-    query_group: str
-    category: str
-    abstract: Optional[str]
-    matched_terms: Dict[str, List[str]] = field(default_factory=dict)
-
-
 def _load_whitelist_for_openalex(path: Path) -> List[Dict[str, str]]:
     """
     Load journal whitelist and return journal names and ISSNs.
     """
     rows: List[Dict[str, str]] = []
     if not path.exists():
-        raise FileNotFoundError(f"Whitelist file not found: {path}")
+        raise FileNotFoundError(f"[WARN] Whitelist file not found: {path}")
 
     with path.open("r", encoding="utf-8") as file:
         reader = csv.DictReader(file)
@@ -117,6 +104,8 @@ def _iterate_openalex(
     }
     if OPENALEX_API_KEY:
         params_base["api_key"] = OPENALEX_API_KEY
+    if OPENALEX_MAILTO:
+        params_base["mailto"] = OPENALEX_MAILTO
 
     while True:
         params = dict(params_base)
@@ -208,9 +197,15 @@ def discover_dois_openalex_from_whitelist(
                     )
 
             except requests.RequestException as exc:
-                print(f"[WARN] OpenAlex request failed for {journal_name_whitelist} / '{query}': {exc}")
+                print(
+                    f"[WARNING] OpenAlex request failed | "
+                    f"journal={journal_name_whitelist} | query={query!r} | error={exc}"
+                )
             except ValueError as exc:
-                print(f"[WARN] Invalid OpenAlex response for {journal_name_whitelist} / '{query}': {exc}")
+                print(
+                    f"[WARNING] Invalid OpenAlex response | "
+                    f"journal={journal_name_whitelist} | query={query!r} | error={exc}"
+                )
 
             time.sleep(REQUEST_DELAY)
 
@@ -218,19 +213,8 @@ def discover_dois_openalex_from_whitelist(
 
 
 def _get_available_output_path(path: Path) -> Path:
-    """
-    Return the original path or a numbered path if the file exists.
-    """
-    if not path.exists():
-        return path
-
-    index = 1
-    while True:
-        numbered_path = path.with_name(f"{path.stem}_{index}{path.suffix}")
-        if not numbered_path.exists():
-            return numbered_path
-        index += 1
-
+    """Return the canonical output path used by the resumable pipeline."""
+    return path
 
 def save_openalex_records(records: List[OpenAlexWorkRecord], path: Path) -> Path:
     """
@@ -238,11 +222,11 @@ def save_openalex_records(records: List[OpenAlexWorkRecord], path: Path) -> Path
     """
     path.parent.mkdir(parents=True, exist_ok=True)
     output_path = _get_available_output_path(path)
-
-    with output_path.open("w", encoding="utf-8") as file:
+    temporary_path = output_path.with_suffix(output_path.suffix + ".tmp")
+    with temporary_path.open("w", encoding="utf-8") as file:
         json.dump([asdict(record) for record in records], file, ensure_ascii=False, indent=4)
         file.write("\n")
-
+    temporary_path.replace(output_path)
     return output_path
 
 
@@ -252,8 +236,8 @@ def main() -> None:
     """
     records = discover_dois_openalex_from_whitelist(Path(WHITELIST_JOURNALS_PATH))
     saved_path = save_openalex_records(records, Path(PAPERS_PATH))
-    print(f"Discovered {len(records)} unique DOI records.")
-    print(f"Saved raw OpenAlex records to: {saved_path}")
+    print(f"Records discovered : {len(records)}")
+    print(f"Output file        : {saved_path}")
 
 
 if __name__ == "__main__":
