@@ -97,7 +97,3 @@ sentence_transformers/
 .LSOverride
 Thumbs.db
 Desktop.ini
-
-# ========== LOCAL ARCHIVE ==========
-
-trash/
